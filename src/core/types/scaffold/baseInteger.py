@@ -1,4 +1,4 @@
-from ..exceptions import ConstrainedTypeException, ExceptionMessage
+from ...exceptions import ConstrainedTypeException, ExceptionMessage
 
 
 class BaseInteger:

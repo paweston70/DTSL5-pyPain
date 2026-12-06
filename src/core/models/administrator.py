@@ -5,12 +5,13 @@ Provides a static model for use as the Administrator model.
 """
 
 
-from ..types import ConstrainedInteger, ConstrainedString
+from ..types import ConstrainedInteger, ConstrainedString, ConstrainedIdentifier
 from ..exceptions import ModelException, ExceptionMessage
 
+from .scaffold import HasIdentifier, HasAccount
 
-##	The Administrator model...
-class Administrator:
+
+class Administrator(HasIdentifier, ):
 	"""Defines the Administrator model for database access.
 	administratorID (ConstrainedInteger): The primary key, defined by the database or factory prior to save.
 	forename (ConstrainedString): The forename of the administrator.
@@ -19,13 +20,13 @@ class Administrator:
 	token (object): A validation token, passed to ensure that only the responsbile factory is creating the object.
 	"""
 	def __init__(self, 
-				 administratorID:ConstrainedInteger, 
+				 administratorID:ConstrainedIdentifier, 
 				 forename:ConstrainedString, 
 				 surname:ConstrainedString, 
 				 account:Account | None = None):
 		
-		if administratorID is None or not isinstance(administratorID, ConstrainedInteger):
-			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
+		HasIdentifier.__init__(self, administratorID)
+		
 		if forename is None or not isinstance(forename, ConstrainedString):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if surname is None or not isinstance(surname, ConstrainedString):
@@ -38,10 +39,14 @@ class Administrator:
 		self.__surname = surname
 		self.__account = account
 	
+	
+	##	Properties...
+	
+	
 	@property
-	def AdministratorID(self) -> ConstrainedInteger:
+	def AdministratorID(self) -> ConstrainedIdentifier:
 		"""Returns the ConstrainedInteger value stored in the _administratorID field."""
-		return self.__administratorID
+		return self.Identifier
 	@AdministratorID.setter
 	def AdministratorID(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""

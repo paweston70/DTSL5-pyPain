@@ -41,13 +41,22 @@ class ConstrainedInteger(IsRangeable[int], HasRequired, BaseInteger):
 	def Value(self) -> int | None:
 		"""Returns the stored value for the constrained type."""
 		return self.__value
+	@Value.setter
+	def Value(self, value) -> None:
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def Minimum(self) -> int | None:
 		"""Returns the minimum point in the int range."""
 		return self.__minimum
+	@Minimum.setter
+	def Minimum(self, value) -> None:
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def Maximum(self) -> int | None:
 		"""Returns the maximum point in the int range."""
 		return self.__maximum
+	@Maximum.setter
+	def Maximum(self, value) -> None:
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)

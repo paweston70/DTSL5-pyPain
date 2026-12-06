@@ -42,8 +42,14 @@ class ConstrainedString(IsSizeable, HasRequired, BaseInteger):
 	def Size(self) -> int | None:
 		"""Returns the string size for the value child class."""
 		return self.__size
+	@Size.setter
+	def Size(self, value) -> None:
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def Value(self) -> str | None:
 		"""Returns the stored value for the constrained type."""
 		return self.__value
+	@Value.setter
+	def Value(self, value) -> None:
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)

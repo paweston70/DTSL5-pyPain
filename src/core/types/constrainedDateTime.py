@@ -53,22 +53,33 @@ class ConstrainedDateTime(HasRequired, IsRangeable[datetime]):
 	def Value(self) -> datetime | None:
 		"""Returns the stored value for the constrained type."""
 		return self._value
+	@Value.setter
+	def Value(self, value) -> None:
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def Required(self) -> bool | None:
 		"""Returns the mandatory nature of the value child class."""
 		return self._required
+	@Required.setter
+	def Required(self, value) -> None:
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def Minimum(self) -> datetime | None:
 		"""Returns the minimum point in the date range."""
 		return self.__minimum
+	@Minimum.setter
+	def Minimum(self, value) -> None:
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def Maximum(self) -> datetime | None:
 		"""Returns the maximum point in the date range."""
 		return self.__maximum
-	
+	@Maximum.setter
+	def Maximum(self, value) -> None:
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	#	Internal methods...
 	

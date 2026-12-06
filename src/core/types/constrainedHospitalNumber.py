@@ -38,3 +38,6 @@ class ConstrainedHospitalNumber(ConstrainedString):
 	def HospitalPattern(self) -> str:
 		"""Returns the standard format for the regular expression used by the HOSPITAL_NUMBER_PATTERN to vaolidate the hospital number."""
 		return HOSPITAL_NUMBER_REGEX
+	@HospitalPattern.setter
+	def HospitalPattern(self, value) -> None:
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)

@@ -30,4 +30,6 @@ class ConstrainedBoolean(HasRequired):
 	def Value(self) -> bool | None:
 		"""Returns the stored value for the constrained type."""
 		return self._value
-	
+	@Value.setter
+	def Value(self, value) -> None:
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)

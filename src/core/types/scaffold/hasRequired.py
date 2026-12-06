@@ -1,6 +1,6 @@
 from .isRequireable import IsRequireable
 
-from ..exceptions import ConstrainedTypeException, ExceptionMessage
+from ...exceptions import ConstrainedTypeException, ExceptionMessage
 
 
 class HasRequired(IsRequireable):

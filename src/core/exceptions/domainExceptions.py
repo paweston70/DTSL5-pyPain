@@ -17,6 +17,10 @@ class ConstrainedTypeException(Exception):
 		"""An attempt to assign a value to a constraint variable that does not meet the criteria."""
 		pass
 
+	class ConstraintAssignmentCannotBeNone(Exception):
+		"""An attempt to assign a value to a constraint variable that does not meet the criteria."""
+		pass
+
 	class InvalidConstrainedTypeAssignment(Exception):
 		"""An attempt to assign the wrong type to a variable that does not match the allowed types."""
 		pass
@@ -56,6 +60,10 @@ class ModelException(Exception):
 		pass
 	
 	class ImmutableValueException(Exception):
+		"""Provides an immutability exception for models, as they should not be changed, only initialised."""
+		pass
+	
+	class ValueOutOfBounds(Exception):
 		"""Provides an immutability exception for models, as they should not be changed, only initialised."""
 		pass
 
@@ -99,4 +107,5 @@ class ExceptionMessage:
 	EXPECTED_CONSTRAINED_TYPE	= "Bad argument - a ConstrainedType was expected."
 	EXPECTED_ACCOUNT_TYPE		= "Bad argument - an Account was expected."
 	EXPECTED_SPECIALTY_TYPE		= "Bad argument - a Specialty was expected."
+	DATETIME_OUT_OF_BOUNDS		= "The specified date and time is outside of the expected range."
 	

@@ -1,38 +1,48 @@
 """
 account.py
 
-Provides coverage for the Account model. This class will usually be linked to a specific 
-user class.
+Provides coverage for the Account model. This class will usually be linked to a specific user class.
 """
 
 
-from ..types import ConstrainedInteger, ConstrainedString, ConstrainedDateTime
+from ..types import ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime
 from ..exceptions import ModelException, ExceptionMessage
 
+from .scaffold.hasIdentifier import HasIdentifier
 
-class Account:
+
+class Account(HasIdentifier):
 	"""The account model defines the base requirement for all accounts within the domain."""
+	
+	##	Model fields...
+	#	accountID 		(integer):	The ID of the account
+	#	userName 		(string):	The username for the account
+	#	passwordHash 	(string):	The password hash for the account
+	#	role 			(string):	The role of the user
+	#	opened 			(datetime):	Date and time the account was opened
+	#	closed 			(datetime):	Date and time the account was closed
+	
 	
 	#	Constructor...
 	
-	def __init__(self, 
+	def __init__(self, *,
 				 accountID:ConstrainedInteger, 
 				 userName:ConstrainedString, 
 				 passwordHash:ConstrainedString, 
 				 role:ConstrainedString, 
 				 opened:ConstrainedDateTime, 
-				 closed:ConstrainedDateTime):
+				 closed:ConstrainedDateTime) -> None:
 		"""Creates the account with the given properties.
 		Args:
-			accountID (ConstrainedInteger): This is the primary key for the given record.
+			accountID (ConstrainedIdentifier): This is the primary key for the given record.
 			userName (ConstrainedString): The userName used to log in to the system.
 			passwordHash (ConstrainedString): The password hash that the user's login attempt must be tested against.
 			role (ConstrainedString): The role of the user (admin, doctor, patient).
 			opened (ConstrainedDateTime): The date and time the account was opened.
 			closed (ConstrainedDateTime): The date and time the account was closed."""
 		
-		if not isinstance(accountID, ConstrainedInteger):
-			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
+		HasIdentifier.__init__(self, id=accountID)
+		
 		if not isinstance(userName, ConstrainedString):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if not isinstance(passwordHash, ConstrainedString):
@@ -43,8 +53,9 @@ class Account:
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if not isinstance(closed, ConstrainedDateTime):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
+		if closed.Value is not None and closed.Value < opened.Value:
+			raise ModelException.ValueOutOfBounds(ExceptionMessage.DATETIME_OUT_OF_BOUNDS)
 		
-		self.__accountID = accountID
 		self.__userName = userName
 		self.__passwordHash = passwordHash
 		self.__role = role
@@ -55,11 +66,12 @@ class Account:
 	##	Properties...
 	
 	@property
-	def AccountID(self) -> ConstrainedInteger:
+	def AccountID(self) -> ConstrainedIdentifier:
 		"""This is the account ID for the current record."""
-		return self.__accountID
+		return self.Identifier
 	@AccountID.setter
 	def AccountID(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
@@ -68,6 +80,7 @@ class Account:
 		return self.__userName
 	@UserName.setter
 	def UserName(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
@@ -76,6 +89,7 @@ class Account:
 		return self.__passwordHash
 	@PasswordHash.setter
 	def PasswordHash(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
@@ -89,6 +103,7 @@ class Account:
 		return self.__role
 	@Role.setter
 	def Role(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
@@ -100,6 +115,7 @@ class Account:
 		return self.__opened
 	@Opened.setter
 	def Opened(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
@@ -111,4 +127,5 @@ class Account:
 		return self.__closed
 	@Closed.setter
 	def Closed(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
