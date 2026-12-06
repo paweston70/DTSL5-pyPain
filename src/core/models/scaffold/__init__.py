@@ -1,18 +1,7 @@
-from .isAccountable import IsAccountable
-from .isArchiveable import IsArchiveable
-from .isRetireable  import IsRetireable
-
-from .hasAccount    import HasAccount
-from .hasDelete 	import HasDelete
-from .hasRetire 	import HasRetire
+from .isLookupable import IsLookupable
+from .hasLookup import HasLookup
 
 __all__ = [
-	"IsAccountable", 
-	"HasAccount",
-	
-	"IsArchiveable", 
-	"HasDelete",
-	
-	"IsRetireable", 
-	"HasRetire" 
+	"IsLookupable",
+	"HasLookup",
 ]

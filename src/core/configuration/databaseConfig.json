@@ -1,0 +1,660 @@
+{
+	"_meta": {
+		"author": "P Weston",
+		"version": "0.1",
+		"versionDate": "2026-10-21",
+		"description": "SQLite Questionnaire schema configuration"
+	},
+	"models": {
+		"Account": {
+			"table": "Account",
+			"columns": {
+				"accountID": {
+					"column": "AccountID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"constraints": {
+						"required": true
+					}
+				},
+				"username": {
+					"column": "Username",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"passwordHash": {
+					"column": "PasswordHash",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true
+					}
+				},
+				"role": {
+					"column": "Role",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true
+					}
+				},
+				"opened": {
+					"column": "Opened",
+					"type": "ConstrainedDateTime",
+					"constraints": {
+						"required": true
+					}
+				},
+				"closed": {
+					"column": "Closed",
+					"type": "ConstrainedDateTime",
+					"constraints": {
+						"required": false
+					}
+				}
+			}
+		},
+		"Patient": {
+			"table": "Patient",
+			"columns": {
+				"patientID": {
+					"column": "PatientID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"constraints": {
+						"required": true
+					}
+				},
+				"hospitalNumber": {
+					"column": "HospitalNumber",
+					"type": "ConstrainedHospitalNumber",
+					"constraints": {
+						"required": true
+					}
+				},
+				"forename": {
+					"column": "Forename",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"surname": {
+					"column": "Surname",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"dateOfBirth": {
+					"column": "DateOfBirth",
+					"type": "ConstrainedDateTime",
+					"constraints": {
+						"required": false
+					}
+				},
+				"addressNumber": {
+					"column": "AddressNumber",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"addressStreet": {
+					"column": "AddressStreet",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false,
+						"size": 100
+					}
+				},
+				"addressDistrict": {
+					"column": "AddressDistrict",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false,
+						"size": 100
+					}
+				},
+				"addressTown": {
+					"column": "AddressTown",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"addressCounty": {
+					"column": "AddressCounty",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"addressPostcode": {
+					"column": "AddressPostcode",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 8
+					}
+				},
+				"phone1": {
+					"column": "Phone1",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false,
+						"size": 20
+					}
+				},
+				"phone2": {
+					"column": "Phone2",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false,
+						"size": 20
+					}
+				},
+				"email": {
+					"column": "Email",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false
+					}
+				},
+				"accountID": {
+					"column": "AccountID",
+					"type": "ConstrainedInteger",
+					"unique": true,
+					"foreignKey": "Account.AccountID",
+					"constraints": {
+						"required": true
+					}
+				}
+			}
+		},
+		"Questionnaire": {
+			"table": "Questionnaire",
+			"columns": {
+				"questionnaireID": {
+					"column": "QuestionnaireID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"constraints": {
+						"required": true
+					}
+				},
+				"title": {
+					"column": "Title",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false,
+						"size": 500
+					}
+				},
+				"description": {
+					"column": "Description",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false
+					}
+				},
+				"association": {
+					"column": "Association",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false
+					}
+				},
+				"attribution": {
+					"column": "Attribution",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false
+					}
+				},
+				"opened": {
+					"column": "Opened",
+					"type": "ConstrainedDateTime",
+					"constraints": {
+						"required": true
+					}
+				},
+				"closed": {
+					"column": "Closed",
+					"type": "ConstrainedDateTime",
+					"constraints": {
+						"required": false
+					}
+				},
+				"isDeleted": {
+					"column": "IsDeleted",
+					"type": "ConstrainedBoolean",
+					"default": false,
+					"constraints": {
+						"required": true
+					}
+				}
+			}
+		},
+		"QuestionnaireQuestion": {
+			"table": "QuestionnaireQuestion",
+			"columns": {
+				"questionID": {
+					"column": "QuestionID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"constraints": {
+						"required": true
+					}
+				},
+				"questionnaireID": {
+					"column": "QuestionnaireID",
+					"type": "ConstrainedInteger",
+					"foreignKey": "Questionnaire.QuestionnaireID",
+					"constraints": {
+						"required": true
+					}
+				},
+				"questionOrder": {
+					"column": "QuestionOrder",
+					"type": "ConstrainedInteger",
+					"constraints": {
+						"required": true
+					}
+				},
+				"question": {
+					"column": "Question",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true
+					}
+				},
+				"questionTypeID": {
+					"column": "QuestionTypeID",
+					"type": "ConstrainedInteger",
+					"foreignKey": "LookupQuestionType.LookupID",
+					"constraints": {
+						"required": true
+					}
+				},
+				"scoringCategory": {
+					"column": "ScoringCategory",
+					"type": "ConstrainedInteger",
+					"constraints": {
+						"required": true
+					}
+				},
+				"randomiseAnswers": {
+					"column": "RandomiseAnswers",
+					"type": "ConstrainedBoolean",
+					"default": false,
+					"constraints": {
+						"required": true
+					}
+				},
+				"isRetired": {
+					"column": "IsRetired",
+					"type": "ConstrainedBoolean",
+					"default": false,
+					"constraints": {
+						"required": true
+					}
+				}
+			}
+		},
+		"QuestionAnswer": {
+			"table": "QuestionAnswer",
+			"columns": {
+				"answerID": {
+					"column": "AnswerID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"constraints": {
+						"required": true
+					}
+				},
+				"questionID": {
+					"column": "QuestionID",
+					"type": "ConstrainedInteger",
+					"foreignKey": "QuestionnaireQuestion.QuestionID",
+					"constraints": {
+						"required": true
+					}
+				},
+				"answerOrder": {
+					"column": "AnswerOrder",
+					"type": "ConstrainedInteger",
+					"constraints": {
+						"required": true,
+						"maximum": 250
+					}
+				},
+				"answerText": {
+					"column": "AnswerText",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true
+					}
+				},
+				"answerScore": {
+					"column": "AnswerScore",
+					"type": "ConstrainedInteger",
+					"default": 0,
+					"constraints": {
+						"required": true
+					}
+				},
+				"isRetired": {
+					"column": "IsRetired",
+					"type": "ConstrainedBoolean",
+					"default": false,
+					"constraints": {
+						"required": true
+					}
+				}
+			}
+		},
+		"Clinician": {
+			"table": "Clinician",
+			"columns": {
+				"clinicianID": {
+					"column": "ClinicianID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"constraints": {
+						"required": true
+					}
+				},
+				"forename": {
+					"column": "Forename",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"surname": {
+					"column": "Surname",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"specialtyID": {
+					"column": "SpecialtyID",
+					"type": "ConstrainedInteger",
+					"foreignKey": "LookupSpecialty.LookupID",
+					"constraints": {
+						"required": true
+					}
+				},
+				"accountID": {
+					"column": "AccountID",
+					"type": "ConstrainedInteger",
+					"unique": true,
+					"foreignKey": "Account.AccountID",
+					"constraints": {
+						"required": true
+					}
+				}
+			}
+		},
+		"PatientPainTest": {
+			"table": "PatientPainTest",
+			"columns": {
+				"painTestID": {
+					"column": "PainTestID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"constraints": {
+						"required": true
+					}
+				},
+				"questionnaireID": {
+					"column": "QuestionnaireID",
+					"type": "ConstrainedInteger",
+					"foreignKey": "Questionnaire.QuestionnaireID",
+					"constraints": {
+						"required": true
+					}
+				},
+				"patientID": {
+					"column": "PatientID",
+					"type": "ConstrainedInteger",
+					"foreignKey": "Patient.PatientID",
+					"constraints": {
+						"required": true
+					}
+				},
+				"whenTestTaken": {
+					"column": "WhenTestTaken",
+					"type": "ConstrainedDateTime",
+					"constraints": {
+						"required": false
+					}
+				},
+				"requestedByID": {
+					"column": "RequestedByID",
+					"type": "ConstrainedInteger",
+					"foreignKey": "Clinician.ClinicianID",
+					"constraints": {
+						"required": true
+					}
+				}
+			}
+		},
+		"PatientPainTestAnswer": {
+			"table": "PatientPainTestAnswer",
+			"columns": {
+				"painTestID": {
+					"column": "PainTestID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"foreignKey": "PatientPainTest.PainTestID",
+					"constraints": {
+						"required": true
+					}
+				},
+				"answerID": {
+					"column": "AnswerID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"foreignKey": "QuestionAnswer.AnswerID",
+					"constraints": {
+						"required": true
+					}
+				},
+				"selectedValue": {
+					"column": "SelectedValue",
+					"type": "ConstrainedInteger",
+					"constraints": {
+						"required": false
+					}
+				},
+				"responseText": {
+					"column": "ResponseText",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false,
+						"size": 4000
+					}
+				}
+			}
+		},
+		"Administrator": {
+			"table": "Administrator",
+			"columns": {
+				"administratorID": {
+					"column": "AdministratorID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"constraints": {
+						"required": true
+					}
+				},
+				"forename": {
+					"column": "Forename",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"surname": {
+					"column": "Surname",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"accountID": {
+					"column": "AccountID",
+					"type": "ConstrainedInteger",
+					"unique": true,
+					"foreignKey": "Account.AccountID",
+					"constraints": {
+						"required": true
+					}
+				}
+			}
+		}
+	},
+	"lookups": {
+		"LookupQuestionType": {
+			"table": "LookupQuestionType",
+			"keyField": "lookupID",
+			"labelField": "lookupValue",
+			"columns": {
+				"lookupID": {
+					"column": "LookupID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"constraints": {
+						"required": true
+					}
+				},
+				"lookupValue": {
+					"column": "LookupValue",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false,
+						"size": 250
+					}
+				},
+				"isDeleted": {
+					"column": "IsDeleted",
+					"type": "ConstrainedBoolean",
+					"default": false,
+					"constraints": {
+						"required": true
+					}
+				}
+			}
+		},
+		"LookupSpecialty": {
+			"table": "LookupSpecialty",
+			"keyField": "lookupID",
+			"labelField": "lookupValue",
+			"columns": {
+				"lookupID": {
+					"column": "LookupID",
+					"type": "ConstrainedInteger",
+					"primaryKey": true,
+					"constraints": {
+						"required": true
+					}
+				},
+				"lookupValue": {
+					"column": "LookupValue",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": false,
+						"size": 249
+					}
+				},
+				"isDeleted": {
+					"column": "IsDeleted",
+					"type": "ConstrainedBoolean",
+					"default": false,
+					"constraints": {
+						"required": true
+					}
+				}
+			}
+		}
+	},
+	"views": {
+		"GetAllAccounts": {
+			"view": "GetAllAccounts",
+			"columns": {
+				"accountID": {
+					"column": "AccountID",
+					"type": "ConstrainedInteger",
+					"constraints": {
+						"required": true
+					}
+				},
+				"username": {
+					"column": "Username",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"forename": {
+					"column": "Forename",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"surname": {
+					"column": "Surname",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true,
+						"size": 100
+					}
+				},
+				"passwordHash": {
+					"column": "PasswordHash",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true
+					}
+				},
+				"role": {
+					"column": "Role",
+					"type": "ConstrainedString",
+					"constraints": {
+						"required": true
+					}
+				},
+				"opened": {
+					"column": "Opened",
+					"type": "ConstrainedDateTime",
+					"constraints": {
+						"required": true
+					}
+				},
+				"closed": {
+					"column": "Closed",
+					"type": "ConstrainedDateTime",
+					"constraints": {
+						"required": false
+					}
+				}
+			}
+		}
+	}
+}
