@@ -1,0 +1,18 @@
+from ...types import ConstrainedInteger, ConstrainedString, ConstrainedBoolean
+from .scaffold import HasLookup
+
+
+class SpecialtyFactory(HasLookup):
+	"""The Specialty model defines the structure for the lookup Specialty. A lookup item defining the Specialty of the Consultant class.
+	"""
+	def __init__(self,
+				 lookupID:ConstrainedInteger, 
+				 lookupValue:ConstrainedString, 
+				 isDeleted:ConstrainedBoolean):
+		"""Defines the individual model settings.
+		Args:
+			lookupID (ConstrainedInteger): The primary key value for the model item.
+			lookupValue (ConstrainedString): The descriptive value for the model item.
+			isDeleted (ConstrainedBoolean): Whether the item has been soft deleted or not.
+		"""
+		super().__init__(lookupID, lookupValue, isDeleted)

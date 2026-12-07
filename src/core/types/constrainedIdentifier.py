@@ -1,5 +1,5 @@
 from .constrainedInteger import ConstrainedInteger
-from ..exceptions import ConstrainedTypeException, ExceptionMessage
+from ...exceptions import ConstrainedTypeException, ExceptionMessage
 
 from ..configuration import NEW_RECORD_IDENTIFIER
 

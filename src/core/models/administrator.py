@@ -5,9 +5,8 @@ Provides a static model for use as the Administrator model.
 """
 
 
-from ..types import ConstrainedInteger, ConstrainedString, ConstrainedIdentifier
-from ..exceptions import ModelException, ExceptionMessage
-
+from ...types import ConstrainedInteger, ConstrainedString, ConstrainedIdentifier
+from ...exceptions import ModelException, ExceptionMessage
 from .scaffold import HasIdentifier, HasAccount
 
 
@@ -69,13 +68,3 @@ class Administrator(HasIdentifier, ):
 	def Surname(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-	
-	@property
-	def Account(self) -> Account | None:
-		"""Returns the account associated with this administrator."""
-		return self.__account
-	@Account.setter
-	def Account(self, value) -> None:
-		"""A null setter to deliberately sabotage the process of setting values."""
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-	

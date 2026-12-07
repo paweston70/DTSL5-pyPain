@@ -1,4 +1,4 @@
-from ..types import ConstrainedInteger, ConstrainedString, ConstrainedBoolean
+from ...types import ConstrainedInteger, ConstrainedString, ConstrainedBoolean
 from .scaffold import HasLookup
 
 

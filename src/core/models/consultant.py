@@ -1,19 +1,18 @@
-from ..types import ConstrainedInteger, ConstrainedString
-from ..exceptions import ModelException, ExceptionMessage
+from ...types import ConstrainedInteger, ConstrainedString
+from ...exceptions import ModelException, ExceptionMessage
+from .scaffold import HasIdentifier, HasAccount
+from . import Specialty
 
-from .account import Account
-from .specialty import Specialty
 
-
-class Consultant:
+class Consultant(HasAccount, HasIdentifier):
 	"""The consultant class provides the detail for a clinical staff member who requests patients to complete questionnaires.
 	"""
 	def __init__(self, 
 				 consultantID:ConstrainedInteger, 
 				 forename:ConstrainedString, 
 				 surname:ConstrainedString, 
-				 specialty:Specialty | None = None, 
-				 account:Account | None = None):
+				 specialty:lookupSpecialty, 
+				 account:Account):
 		"""Builds the class and inserts the required values.
 		Args:
 			consultantID (ConstrainedInteger): The prime identifier for this object.
@@ -38,18 +37,10 @@ class Consultant:
 		self.__forename = forename
 		self.__surname = surname
 		self.__specialty = specialty
-		super().__init__(account)
+		HasAccount.__init__(self, account)
 	
-	@property
-	def ConsultantID(self) -> ConstrainedInteger:
-		"""The prime identifier for this object.
-		Returns:
-			Returns an ConstrainedInteger type, representing the consultant's consultant primary identifier."""
-		return self.__consultantID
-	@ConsultantID.setter
-	def ConsultantID(self, value) -> None:
-		"""A null setter to deliberately sabotage the process of setting values."""
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+	
+	##	Properties...
 	
 	
 	@property
@@ -84,17 +75,5 @@ class Consultant:
 		return self.__specialty
 	@Specialty.setter
 	def Specialty(self, value) -> None:
-		"""A null setter to deliberately sabotage the process of setting values."""
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-	
-	
-	@property
-	def Account(self) -> Account | None:
-		"""The account of the consultant.
-		Returns:
-			Returns an Account or None, representing the consultant's Account."""
-		return self.__Account
-	@Account.setter
-	def Account(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)

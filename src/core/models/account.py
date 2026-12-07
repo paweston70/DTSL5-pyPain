@@ -5,8 +5,8 @@ Provides coverage for the Account model. This class will usually be linked to a 
 """
 
 
-from ..types import ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime
-from ..exceptions import ModelException, ExceptionMessage
+from ...types import ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime
+from ...exceptions import ModelException, ExceptionMessage
 
 from .scaffold.hasIdentifier import HasIdentifier
 
@@ -15,12 +15,11 @@ class Account(HasIdentifier):
 	"""The account model defines the base requirement for all accounts within the domain."""
 	
 	##	Model fields...
-	#	accountID 		(integer):	The ID of the account
-	#	userName 		(string):	The username for the account
-	#	passwordHash 	(string):	The password hash for the account
-	#	role 			(string):	The role of the user
-	#	opened 			(datetime):	Date and time the account was opened
-	#	closed 			(datetime):	Date and time the account was closed
+	#	accountID (ConstrainedInteger): The ID of the account
+	#	userName (ConstrainedString): The username for the account
+	#	passwordHash (ConstrainedString): The password hash for the account
+	#	opened (ConstrainedDateTime): Date and time the account was opened
+	#	closed (ConstrainedDateTime): Date and time the account was closed
 	
 	
 	#	Constructor...
@@ -29,7 +28,6 @@ class Account(HasIdentifier):
 				 accountID:ConstrainedInteger, 
 				 userName:ConstrainedString, 
 				 passwordHash:ConstrainedString, 
-				 role:ConstrainedString, 
 				 opened:ConstrainedDateTime, 
 				 closed:ConstrainedDateTime) -> None:
 		"""Creates the account with the given properties.
@@ -47,18 +45,16 @@ class Account(HasIdentifier):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if not isinstance(passwordHash, ConstrainedString):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
-		if not isinstance(role, ConstrainedString):
-			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if not isinstance(opened, ConstrainedDateTime):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if not isinstance(closed, ConstrainedDateTime):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
+		#	Make sure our closed date happens after our opened date...
 		if closed.Value is not None and closed.Value < opened.Value:
 			raise ModelException.ValueOutOfBounds(ExceptionMessage.DATETIME_OUT_OF_BOUNDS)
 		
 		self.__userName = userName
 		self.__passwordHash = passwordHash
-		self.__role = role
 		self.__opened = opened
 		self.__closed = closed
 	
@@ -67,7 +63,7 @@ class Account(HasIdentifier):
 	
 	@property
 	def AccountID(self) -> ConstrainedIdentifier:
-		"""This is the account ID for the current record."""
+		"""This is the ID for the current record."""
 		return self.Identifier
 	@AccountID.setter
 	def AccountID(self, value) -> None:
@@ -89,20 +85,6 @@ class Account(HasIdentifier):
 		return self.__passwordHash
 	@PasswordHash.setter
 	def PasswordHash(self, value) -> None:
-		"""A null setter to deliberately sabotage the process of setting values."""
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-	
-	@property
-	def Role(self) -> ConstrainedString:
-		"""This is the role of the current user and determines the level of access they have to the rest of the system. Typically, this is limited to:
-		- admin - The administrator role.
-		- doctor - The key clinical role. The doctor role will allow the addition of patient enrollment for questionnaires, etc.
-		- patient - The patient role provides an entry point for specific patients to take pain tests.
-		Returns:
-			Returns a string containing the user's role."""
-		return self.__role
-	@Role.setter
-	def Role(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	

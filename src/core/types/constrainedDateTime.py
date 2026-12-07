@@ -8,7 +8,7 @@ from datetime import date, datetime, time
 
 from .scaffold import HasRequired, IsRangeable
 
-from ..exceptions import ExceptionMessage, ConstrainedTypeException
+from ...exceptions import ExceptionMessage, ConstrainedTypeException
 from ..configuration import ConstrainedTypeConfiguration
 
 

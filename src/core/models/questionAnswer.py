@@ -1,47 +1,81 @@
-class QuestionAnswer:
+from ...types import Constrainedentifier, ConstrainedInteger, ConstrainedString 
+from ...exceptions import ModelException, ExceptionMessage
+from .scaffold import HasIdentifier
+from . import questionnaireQuestion
+
+
+class QuestionAnswer(HasIdentifier):
 	def __init__(self,
-				 answerID:int,
-				 questionID:int,
-				 answerOrder:int,
-				 answerText:str,
-				 answerScore:int,
-				 isRetired:bool) -> None:
+				 answerID:Constrainedentifier,
+				 question:QuestionnaireQuestion,
+				 answerOrder:ConstrainedInteger,
+				 answerText:ConstrainedString,
+				 answerScore:ConstrainedInteger,
+				 isRetired:ConstrainedBoolean) -> None:
 		"""Defines the model for the QuestionAnswer class.
 		Args:
-			answerID (int) - Sets the value of the AnswerID property field.
-			questionID (int) - Sets the value of the QuestionID property field.
-			answerOrder (int) - Sets the value of the AnswerOrder property field.
-			answerText (str) - Sets the value of the AnswerText property field.
-			answerScore (int) - Sets the value of the AnswerScore property field.
-			isRetired (bool) - Sets the value of the IsRetired property field."""
-		self._answerID = answerID
-		self._questionID = questionID
-		self._answerOrder = answerOrder
-		self._answerText = answerText
-		self._answerScore = answerScore
-		self._isRetired = isRetired
+			answerID (ConstrainedInteger) - Sets the value of the AnswerID property field.
+			question (ConstrainedInteger) - Sets the value of the Question property field.
+			answerOrder (ConstrainedInteger) - Sets the value of the AnswerOrder property field.
+			answerText (ConstrainedString) - Sets the value of the AnswerText property field.
+			answerScore (ConstrainedInteger) - Sets the value of the AnswerScore property field.
+			isRetired (ConstrainedBoolean) - Sets the value of the IsRetired property field."""
+		
+		HasIdentifier.__init__(self, answerID)
+		
+		self.__question = question
+		self.__answerOrder = answerOrder
+		self.__answerText = answerText
+		self.__answerScore = answerScore
+		self.__isRetired = isRetired
+	
 	
 	@property
-	def AnswerID(self) -> int:
-		"""Returns the int value stored in the _answerID field."""
-		return _answerID
+	def Question(self) -> QuestionnaireQuestion:
+		"""Returns the Question that this answer belongs to."""
+		return self.__question
+	@Question.setter
+	def Question(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+	
+	
 	@property
-	def QuestionID(self) -> int:
-		"""Returns the ->  value stored in the _questionID field."""
-		return _questionID
+	def AnswerOrder(self) -> ConstrainedInteger:
+		"""Returns the order of the current answer within the overarching set."""
+		return self.__answerOrder
+	@AnswerOrder.setter
+	def AnswerOrder(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+	
+	
 	@property
-	def AnswerOrder(self) -> int:
-		"""Returns the )  value stored in the _answerOrder field."""
-		return _answerOrder
-	@property
-	def AnswerText(self) -> str:
+	def AnswerText(self) -> ConstrainedString:
 		"""Returns the ->  value stored in the _answerText field."""
-		return _answerText
+		return self.__answerText
+	@AnswerText.setter
+	def AnswerText(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+	
+	
 	@property
-	def AnswerScore(self) -> int:
+	def AnswerScore(self) -> ConstrainedInteger:
 		"""Returns the )  value stored in the _answerScore field."""
-		return _answerScore
+		return self.__answerScore
+	@AnswerScore.setter
+	def AnswerScore(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+	
+	
 	@property
-	def IsRetired(self) -> bool:
+	def IsRetired(self) -> ConstrainedBoolean:
 		"""Returns the ->  value stored in the _isRetired field."""
-		return _isRetired
+		return self.__isRetired
+	@IsRetired.setter
+	def IsRetired(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+	

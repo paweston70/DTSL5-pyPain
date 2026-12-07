@@ -21,7 +21,6 @@ class ConstrainedTypeConfiguration:
 	#	Hospital number maximum length...
 	HOSPITAL_NUMBER_LENGTH:  Final[int] = 7
 	"""Provides a matched pattern for identifying hospital numbers.
-
 	Semantic meanings:
 	- D: Active patient identifier (James Cook/Friarage)
 	- J: Active patient identifier (James Cook/Friarage)
@@ -40,9 +39,3 @@ class ConstrainedTypeConfiguration:
 	
 	#	New record identifier...
 	NEW_RECORD_IDENTIFIER: Final[int] = -1
-	
-	
-	##	Constrained roles...
-	
-	#	List of roles allowed in the account model...
-	ACCOUNT_ALLOWABLE_ROLES: Final[list[str]] = ["administrator", "clinician", "patient"]

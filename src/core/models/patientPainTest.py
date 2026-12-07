@@ -1,59 +1,84 @@
-from datetime import datetime
+from ...types import ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, HospitalNumber
+from ...exceptions import ModelException, ExceptionMessage
+from .scaffold import HasIdentifier
+from . import Patient, Consultant, Questionnaire
 
 
 class PatientPainTest:
 	"""This model defines the structure of Patient Test elements - tests that are undertaken by a patient.
 	Args:
-		painTestID (int) - Provides the int value for the PainTestID property.
-		questionnaireID (int) - Provides the int value for the QuestionnaireID property.
-		patientID (int) - Provides the int value for the PatientID property.
-		whenTestTaken (datetime) - Provides the datetime value for the WhenTestTaken property.
-		requestedByID (int) - Provides the int value for the RequestedByID property.
+		painTestID (ConstrainedInteger) - Provides the ConstrainedInteger value for the PainTestID property.
+		questionnaireID (ConstrainedInteger) - Provides the ConstrainedInteger value for the QuestionnaireID property.
+		patientID (ConstrainedInteger) - Provides the ConstrainedInteger value for the PatientID property.
+		whenTestTaken (ConstrainedDateTime) - Provides the ConstrainedDateTime value for the WhenTestTaken property.
+		requestedByID (ConstrainedInteger) - Provides the ConstrainedInteger value for the RequestedByID property.
 	"""
 	def __init__(self, 
-				 painTestID:int,
-				 questionnaireID:int,
-				 patientID:int,
-				 whenTestTaken:datetime,
-				 requestedByID:int):
+				 painTestID:Constrainedentifier,
+				 questionnaire:Questionnaire,
+				 patient:Patient,
+				 whenTestTaken:ConstrainedDateTime,
+				 requestedBy:Consultant):
 		"""Defines the base PatientPainTest model based on the supplied values."""
-		self._painTestID = painTestID
-		self._questionnaireID = questionnaireID
-		self._patientID = patientID
-		self._whenTestTaken = whenTestTaken
-		self._requestedByID = requestedByID
+		
+		HasIdentifier.__init__(self, painTestId)
+		
+		if not isinstance(questionnaire, Questionnaire):
+			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
+		if not isinstance(patient, Patient):
+			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
+		if not isinstance(whenTestTaken, ConstrainedDateTime):
+			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
+		if not isinstance(requestedBy, Consultant):
+			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
+		
+		self.__painTestID = painTestID
+		self.__questionnaireID = questionnaireID
+		self.__patientID = patientID
+		self.__whenTestTaken = whenTestTaken
+		self.__requestedByID = requestedByID
+	
 	
 	@property
-	def PainTestID(self) -> int:
-		"""Returns the PainTestID value of the model.
-		Returns:
-			Returns an int containing the PainTestID value."""
-		self._painTestID
-	
-	@property
-	def QuestionnaireID(self) -> int:
-		"""Returns the QuestionnaireID value of the model.
-		Returns:
-			Returns an int containing the QuestionnaireID value."""
-		self._questionnaireID
-	
-	@property
-	def PatientID(self) -> int:
+	def Patient(self) -> Patient:
 		"""Returns the PatientID value of the model.
 		Returns:
-			Returns an int containing the PatientID value."""
-		self._patientID
+			Returns an ConstrainedInteger containing the PatientID value."""
+		self.__patientID
+	@Questionnaire.setter
+	def questionnaire(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
-	def WhenTestTaken(self) -> datetime:
+	def Questionnaire(self) -> Questionnaire:
+		"""Returns the PatientID value of the model.
+		Returns:
+			Returns an ConstrainedInteger containing the PatientID value."""
+		self.__questionnaire
+	@Patient.setter
+	def patient(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+	
+	@property
+	def WhenTestTaken(self) -> ConstrainedDateTime:
 		"""Returns the WhenTestTaken value of the model.
 		Returns:
 			Returns an dat containing the WhenTestTaken value.etime"""
-		self._whenTestTaken
+		self.__whenTestTaken
+	@WhenTestTaken.setter
+	def whenTestTaken(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
-	def RequestedByID(self) -> int:
+	def RequestedByID(self) -> Consultant:
 		"""Returns the RequestedByID value of the model.
 		Returns:
-			Returns an int containing the RequestedByID value."""
-		self._requestedByID
+			Returns an ConstrainedInteger containing the RequestedByID value."""
+		self.__requestedByID
+	@RequestedBy.setter
+	def requestedBy(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
+		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)

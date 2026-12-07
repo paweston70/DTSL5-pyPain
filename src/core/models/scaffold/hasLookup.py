@@ -1,5 +1,5 @@
-from ..types import ConstrainedInteger, ConstrainedString, ConstrainedBoolean
-from ..exceptions import ModelException, ExceptionMessage
+from ...types import ConstrainedInteger, ConstrainedString, ConstrainedBoolean
+from ...exceptions import ModelException, ExceptionMessage
 
 from .isLookupable import IsLookupable
 
@@ -9,7 +9,7 @@ class HasLookup(IsLookupable):
 	def __init__(self,
 				 lookupID:ConstrainedInteger, 
 				 lookupValue:ConstrainedString, 
-				 isDeleted:ConstrainedBoolean):
+				 isDeleted:ConstrainedBoolean) -> None:
 		"""Defines the individual model settings.
 		Args:
 			lookupID (ConstrainedInteger): The primary key value for the model item.
@@ -37,6 +37,7 @@ class HasLookup(IsLookupable):
 		return self.__lookupID
 	@LookupID.setter
 	def LookupID(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
@@ -48,6 +49,7 @@ class HasLookup(IsLookupable):
 		return self.__lookupValue
 	@LookupValue.setter
 	def LookupValue(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
@@ -59,4 +61,5 @@ class HasLookup(IsLookupable):
 		return self.__isDeleted
 	@IsDeleted.setter
 	def IsDeleted(self, value) -> None:
+		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)

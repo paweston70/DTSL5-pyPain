@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from ..types import ConstrainedBoolean, ConstrainedInteger, ConstrainedString
+from ...types import ConstrainedBoolean, ConstrainedInteger, ConstrainedString
 
 class IsLookupable(ABC):
 	"""Defines a lookup item."""
