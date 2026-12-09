@@ -8,9 +8,44 @@ This module has been structured further, to include a grouping mechanism for rel
 all other similar classes and exception structures.
 """
 
+##	Exceptions for data mapping between factorty and models...
+class FactoryResponseException:
+	
+	class FieldValidation(Exception):
+		"""Provides an exception directly related to the interpretation of the data to its target (ConstrainedType) form."""
+		pass
+		
+	class ModelCreationExceptionEncountered(Exception):
+		"""Provides an exception for failures on model creation, stemming from the model itself."""
+		def __init__(self, 
+					 message:str, 
+					 field:str, 
+					 modelException:Exception | None = None):
+			"""Allows the definition of an exception that requires information about the source.
+			Args:
+				message (str): The message to be passed
+				field (str): The name of the field effecting the issue
+				modelException (Exception | None): The exception being returned by a class when the model creation fails."""
+			Exception.__init__(self, message)
+			self.__message = message
+			self.__field = field
+			self.__innerException = modelException
+		
+		@property
+		def Message(self) -> str:
+			return self.__message
+			
+		@property
+		def Field(self) -> str:
+			return self.__field
+			
+		@property
+		def InnerException(self) -> Exception | None:
+			return self.__innerException
+
 
 ##	Exception messages for constrained types. These will be raised if a type experiences a problem with its value ort attributes...
-class ConstrainedTypeException(Exception):
+class ConstrainedTypeException:
 	"""Provides a constrained structure for marrying multiple, related exceptions together."""
 	
 	class InvalidConstraintAssignment(Exception):
@@ -44,7 +79,7 @@ class ConstrainedTypeException(Exception):
 
 
 ##	Provides coverage for issues experienced while constructing a model...
-class ModelException(Exception):
+class ModelException:
 	"""Provides class level exceptions for models."""
 	
 	class ExpectedConstrainedType(Exception):

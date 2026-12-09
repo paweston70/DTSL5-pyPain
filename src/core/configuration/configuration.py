@@ -9,8 +9,10 @@ import re
 
 from typing import Final
 from datetime import datetime
+from collections.abc import Mapping, Sequence
 
-class ConstrainedTypeConfiguration:
+
+class Configuration:
 
 	##	Hospital number configuration...
 
@@ -39,3 +41,14 @@ class ConstrainedTypeConfiguration:
 	
 	#	New record identifier...
 	NEW_RECORD_IDENTIFIER: Final[int] = -1
+	
+	
+	##	Primitives and dta types...
+	
+	#	Expected types for data elements...
+	type PrimitiveValue = int | str | bool | datetime | None
+	#	Data records based on the primitive type...
+	type DataRecord = Mapping[str, PrimitiveValue]
+	#	Recordsets based on the data records...
+	type DataRecordSet = Sequence[DataRecord]
+	

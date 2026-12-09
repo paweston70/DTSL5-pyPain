@@ -9,7 +9,7 @@ from datetime import date, datetime, time
 from .scaffold import HasRequired, IsRangeable
 
 from ...exceptions import ExceptionMessage, ConstrainedTypeException
-from ..configuration import ConstrainedTypeConfiguration
+from ..configuration import Configuration
 
 
 class ConstrainedDateTime(HasRequired, IsRangeable[datetime]):
@@ -47,12 +47,12 @@ class ConstrainedDateTime(HasRequired, IsRangeable[datetime]):
 			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
 		
 		#	Finally, set the value...
-		self._value = _tempdate
+		self.__value = _tempdate
 	
 	@property
 	def Value(self) -> datetime | None:
 		"""Returns the stored value for the constrained type."""
-		return self._value
+		return self.__value
 	@Value.setter
 	def Value(self, value) -> None:
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
@@ -60,7 +60,7 @@ class ConstrainedDateTime(HasRequired, IsRangeable[datetime]):
 	@property
 	def Required(self) -> bool | None:
 		"""Returns the mandatory nature of the value child class."""
-		return self._required
+		return self.__required
 	@Required.setter
 	def Required(self, value) -> None:
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
@@ -101,5 +101,5 @@ class ConstrainedDateTime(HasRequired, IsRangeable[datetime]):
 		if isinstance(value, date):
 			return datetime.combine(value, time(0, 0, 0))
 		if isinstance(value, time):
-			return datetime.combine(ConstrainedTypeConfiguration.BASE_DATETIME_EPOCH.date(), value)
+			return datetime.combine(Configuration.BASE_DATETIME_EPOCH.date(), value)
 		raise ConstrainedTypeException.BadAttributeTypeArgument(ExceptionMessage.EXPECTED_DATETIME_OR_NONE)

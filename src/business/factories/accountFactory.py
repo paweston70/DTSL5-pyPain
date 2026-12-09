@@ -4,8 +4,7 @@ account.py
 Provides coverage for the Account model. This class will usually be linked to a specific user class.
 """
 
-
-from ...types import ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime
+from ...core.types import ConstrainedString, ConstrainedInteger, ConstrainedDateTime
 from ...exceptions import ModelException, ExceptionMessage
 
 from .scaffold.hasIdentifier import HasIdentifier

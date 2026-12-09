@@ -24,12 +24,12 @@ class ConstrainedBoolean(HasRequired):
 			raise ConstrainedTypeException.InvalidAttributeArgument(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
 		
 		#	Finally, set the value...
-		self._value:bool | None = value
+		self.__value:bool | None = value
 	
 	@property
 	def Value(self) -> bool | None:
 		"""Returns the stored value for the constrained type."""
-		return self._value
+		return self.__value
 	@Value.setter
 	def Value(self, value) -> None:
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)

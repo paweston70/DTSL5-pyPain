@@ -1,6 +1,6 @@
-from .configuration import ConstrainedTypeConfiguration
+from .configuration import Configuration
 
 __all__ = [
-	"ConstrainedTypeConfiguration",
+	"Configuration",
 	
 ]
