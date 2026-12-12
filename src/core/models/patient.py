@@ -1,11 +1,11 @@
 from ...types import ConstrianedBoolean, ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, ConstrainedHospitalNumber
 from ...exceptions import ModelException, ExceptionMessage
-from .scaffold import HasIdentifier, HasAccount
-from .account import Account
+
+from .scaffold import IsModellable, HasIdentifier, HasAccount
 
 
 
-class Patient(HasIdentifier, HasAccount):
+class Patient(IsModellable, HasIdentifier):
 	"""This model defines the structure of Patient data elements."""
 	
 	
@@ -26,8 +26,7 @@ class Patient(HasIdentifier, HasAccount):
 				 addressPostcode:ConstrainedString, 
 				 phone1:ConstrainedString, 
 				 phone2:ConstrainedString, 
-				 email:ConstrainedString, 
-				 account:Account):
+				 email:ConstrainedString):
 		
 		HasIdentifier.__init__(self, patientID)
 		UserAccount.__init__(self, account)

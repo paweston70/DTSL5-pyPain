@@ -1,10 +1,12 @@
 from ...types import Constrainedentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, HospitalNumber
 from ...exceptions import ModelException, ExceptionMessage
+
+from .scaffold import IsModellable
 from . import PatientPainTest, QuestionAnswer
 
 
 
-class PatientPainTestAnswer():
+class PatientPainTestAnswer(IsModellable):
 	def __init__(self, 
 				 painTest:PatientPainTest,
 				 answer:QuestionAnswer,

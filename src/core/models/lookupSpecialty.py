@@ -1,8 +1,8 @@
 from ...types import ConstrainedInteger, ConstrainedString, ConstrainedBoolean
-from .scaffold import HasLookup
+from .scaffold import IsModellable, HasLookup
 
 
-class Specialty(HasLookup):
+class Specialty(IsModellable, HasLookup):
 	"""The Specialty model defines the structure for the lookup Specialty. A lookup item defining the Specialty of the Consultant class.
 	"""
 	def __init__(self,

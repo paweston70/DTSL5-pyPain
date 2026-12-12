@@ -1,10 +1,12 @@
 from ...types import ConstrianedBoolean, ConstrainedDateTime, ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, HospitalNumber
 from ...exceptions import ModelException, ExceptionMessage
-from .scaffold import HasIdentifier
+
+from .scaffold import IsModellable, HasIdentifier
 
 
-class Questionnaire:
-	""""""
+class Questionnaire(IsModellable, HasIdentifier):
+	"""The questionnaire header, providing the definition elements for the given questionnaire.
+	"""
 	
 	##	Constructors...
 	

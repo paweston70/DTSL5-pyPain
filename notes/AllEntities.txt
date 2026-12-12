@@ -1,0 +1,12 @@
+Account
+Administrator
+Clinician
+LookupQuestionType
+LookupScoringCategory
+LookupSpecialty
+Patient
+PatientPainTest
+PatientPainTestAnswer
+QuestionAnswer
+Questionnaire
+QuestionnaireQuestion

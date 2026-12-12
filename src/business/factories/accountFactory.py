@@ -13,15 +13,6 @@ from .scaffold.hasIdentifier import HasIdentifier
 class AccountFactory(HasIdentifier):
 	"""The account model defines the base requirement for all accounts within the domain."""
 	
-	##	Model fields...
-	#	accountID 		(integer):	The ID of the account
-	#	userName 		(string):	The username for the account
-	#	passwordHash 	(string):	The password hash for the account
-	#	role 			(string):	The role of the user
-	#	opened 			(datetime):	Date and time the account was opened
-	#	closed 			(datetime):	Date and time the account was closed
-	
-	
 	#	Constructor...
 	
 	def __init__(self, *,

@@ -1,10 +1,11 @@
 from ...types import ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, HospitalNumber
 from ...exceptions import ModelException, ExceptionMessage
-from .scaffold import HasIdentifier
+
+from .scaffold import IsModellable, HasIdentifier
 from . import Patient, Consultant, Questionnaire
 
 
-class PatientPainTest:
+class PatientPainTest(IsModellable, HasIdentifier):
 	"""This model defines the structure of Patient Test elements - tests that are undertaken by a patient.
 	Args:
 		painTestID (ConstrainedInteger) - Provides the ConstrainedInteger value for the PainTestID property.
@@ -37,6 +38,8 @@ class PatientPainTest:
 		self.__patientID = patientID
 		self.__whenTestTaken = whenTestTaken
 		self.__requestedByID = requestedByID
+		
+		HasIdentifier.__init__(self, painTestID)
 	
 	
 	@property

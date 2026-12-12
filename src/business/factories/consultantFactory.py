@@ -1,12 +1,18 @@
 from ...types import ConstrainedInteger, ConstrainedString
 from ...exceptions import ModelException, ExceptionMessage
 from .scaffold import HasIdentifier, HasAccount
+
 from . import Specialty
 
 
 class ConsultantFactory(HasAccount, HasIdentifier):
 	"""The consultant class provides the detail for a clinical staff member who requests patients to complete questionnaires.
 	"""
+	
+	
+	##	Constructor...
+	
+	
 	def __init__(self, 
 				 consultantID:ConstrainedInteger, 
 				 forename:ConstrainedString, 
@@ -22,6 +28,8 @@ class ConsultantFactory(HasAccount, HasIdentifier):
 			account (Account | None): The account of the consultant.
 		"""
 		
+		#	Confirm arguments...
+		
 		if consultantID is not None and not isinstance(consultantID, ConstrainedInteger):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if forename is not None and not isinstance(forename, ConstrainedString):
@@ -33,10 +41,13 @@ class ConsultantFactory(HasAccount, HasIdentifier):
 		if account is not None and not isinstance(account, Account ):
 			raise ModelException.ExpectedAccountType(ExceptionMessage.EXPECTED_ACCOUNT_TYPE)
 		
+		#	Assign fields...
+		
 		self.__consultantID = consultantID
 		self.__forename = forename
 		self.__surname = surname
 		self.__specialty = specialty
+		
 		HasAccount.__init__(self, account)
 	
 	

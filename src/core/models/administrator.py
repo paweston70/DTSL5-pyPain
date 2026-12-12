@@ -7,10 +7,10 @@ Provides a static model for use as the Administrator model.
 
 from ...types import ConstrainedInteger, ConstrainedString, ConstrainedIdentifier
 from ...exceptions import ModelException, ExceptionMessage
-from .scaffold import HasIdentifier, HasAccount
+from .scaffold import IsModellable, HasIdentifier, HasAccount
 
 
-class Administrator(HasIdentifier, ):
+class Administrator(IsModellable, HasIdentifier):
 	"""Defines the Administrator model for database access.
 	administratorID (ConstrainedInteger): The primary key, defined by the database or factory prior to save.
 	forename (ConstrainedString): The forename of the administrator.
@@ -18,6 +18,10 @@ class Administrator(HasIdentifier, ):
 	account (Account): The related administrator account.
 	token (object): A validation token, passed to ensure that only the responsbile factory is creating the object.
 	"""
+	
+	##	Constructor...
+	
+	
 	def __init__(self, 
 				 administratorID:ConstrainedIdentifier, 
 				 forename:ConstrainedString, 

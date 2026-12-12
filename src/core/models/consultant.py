@@ -1,14 +1,14 @@
-from ...types import ConstrainedInteger, ConstrainedString
+from ...types import ConstrainedIdentifier, ConstrainedString
 from ...exceptions import ModelException, ExceptionMessage
-from .scaffold import HasIdentifier, HasAccount
+from .scaffold import IsModellable, HasIdentifier, HasAccount
 from . import Specialty
 
 
-class Consultant(HasAccount, HasIdentifier):
+class Consultant(IsModellable, HasAccount, HasIdentifier):
 	"""The consultant class provides the detail for a clinical staff member who requests patients to complete questionnaires.
 	"""
 	def __init__(self, 
-				 consultantID:ConstrainedInteger, 
+				 consultantID:ConstrainedIdentifier, 
 				 forename:ConstrainedString, 
 				 surname:ConstrainedString, 
 				 specialty:lookupSpecialty, 
@@ -22,8 +22,10 @@ class Consultant(HasAccount, HasIdentifier):
 			account (Account | None): The account of the consultant.
 		"""
 		
-		if consultantID is not None and not isinstance(consultantID, ConstrainedInteger):
-			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
+		HasIdentifier.__init__(self, consultantID)
+		
+		#	Validate the arguments...
+		
 		if forename is not None and not isinstance(forename, ConstrainedString):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if surname is not None and not isinstance(surname, ConstrainedString):
@@ -33,10 +35,13 @@ class Consultant(HasAccount, HasIdentifier):
 		if account is not None and not isinstance(account, Account ):
 			raise ModelException.ExpectedAccountType(ExceptionMessage.EXPECTED_ACCOUNT_TYPE)
 		
+		#	Set the fields...
+		
 		self.__consultantID = consultantID
 		self.__forename = forename
 		self.__surname = surname
 		self.__specialty = specialty
+		
 		HasAccount.__init__(self, account)
 	
 	

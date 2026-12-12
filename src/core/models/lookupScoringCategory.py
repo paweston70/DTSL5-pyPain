@@ -1,8 +1,8 @@
 from ...types import ConstrainedInteger, ConstrainedString, ConstrainedBoolean
-from .scaffold import HasLookup
+from .scaffold import IsModellable, HasLookup
 
 
-class ScoringCategory(HasLookup):
+class ScoringCategory(IsModellable, HasLookup):
 	"""The ScoringCategory model defines the structure for the lookup ScoringCategory. A lookup item defining the score mode 
 	of the question. Note that this is purely a UI setting and does not affect the return value."""
 	def __init__(self,

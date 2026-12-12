@@ -1,10 +1,11 @@
 from ...types import Constrainedentifier, ConstrainedInteger, ConstrainedString 
 from ...exceptions import ModelException, ExceptionMessage
-from .scaffold import HasIdentifier
+
+from .scaffold import IsModellable, HasIdentifier
 from . import questionnaireQuestion
 
 
-class QuestionAnswer(HasIdentifier):
+class QuestionAnswer(IsModellable, HasIdentifier):
 	def __init__(self,
 				 answerID:Constrainedentifier,
 				 question:QuestionnaireQuestion,

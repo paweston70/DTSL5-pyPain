@@ -15,6 +15,14 @@ class FactoryResponseException:
 		"""Provides an exception directly related to the interpretation of the data to its target (ConstrainedType) form."""
 		pass
 		
+	class InvalidTypeException(Exception):
+		"""An exception for recognising when factory response insertions are invalid types."""
+		pass
+	
+	class CollectionIsFixed(Exception):
+		"""Provides a method for blocking replacement of the underlying collection within a FactoryResponse object."""
+		pass
+	
 	class ModelCreationExceptionEncountered(Exception):
 		"""Provides an exception for failures on model creation, stemming from the model itself."""
 		def __init__(self, 
@@ -144,3 +152,7 @@ class ExceptionMessage:
 	EXPECTED_SPECIALTY_TYPE		= "Bad argument - a Specialty was expected."
 	DATETIME_OUT_OF_BOUNDS		= "The specified date and time is outside of the expected range."
 	
+	##	Factory exceptions...
+	
+	INVALID_TYPE_SUPPLIED		= "Invalid type being added to the return type."
+	COLLECTION_IS_FIXED			= "Cannot replace the existing model collection."

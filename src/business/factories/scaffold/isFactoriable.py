@@ -7,7 +7,6 @@ Provides a basic abstract class for providing individual and listed models of ty
 from abc import ABC, abstractmethod
 
 from ....core.configuration import Configuration
-from .
 
 
 class IsFactoriable[T](ABC):

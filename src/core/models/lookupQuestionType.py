@@ -1,8 +1,8 @@
 from ...types import ConstrainedInteger, ConstrainedString, ConstrainedBoolean
-from .scaffold import HasLookup
+from .scaffold import IsModellable, HasLookup
 
 
-class QuestionType(HasLookup):
+class QuestionType(IsModellable, HasLookup):
 	"""The QuestionType model defines the structure for the lookup QuestionType. A lookup item defining the type of the question to be 
 	displayed. Note that this is purely a UI setting and does not affect the return value."""
 	def __init__(self,

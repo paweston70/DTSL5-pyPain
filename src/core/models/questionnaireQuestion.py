@@ -1,11 +1,12 @@
 from ...types import ConstrianedBoolean, ConstrainedDateTime, ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, HospitalNumber
 from ...exceptions import ModelException, ExceptionMessage
-from .scaffold import HasIdentifier, HasAccount, HasLookup
+
+from .scaffold import IsModellable, HasIdentifier
 from . import Account, LookupQuestionType, LookupScoringCategory, Questionnaire
 
 
-class QuestionnaireQuestion(HasIdentifier):
-	""""""
+class QuestionnaireQuestion(IsModellable, HasIdentifier):
+	"""An individual question from the given questionnaire"""
 	
 	##	Constructors...
 	
@@ -32,7 +33,7 @@ class QuestionnaireQuestion(HasIdentifier):
 		
 		HasIdentifier.__init__(self, questionID)
 		
-		self.__questionnaireID = questionnaire
+		self.__questionnaire = questionnaire
 		self.__questionOrder = questionOrder
 		self.__question = question
 		self.__questionType = questionType
