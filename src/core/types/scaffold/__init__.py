@@ -5,6 +5,7 @@ Exposes the core abstract base classes (Is...able) and base classes (Has...) for
 """
 
 from .baseInteger import BaseInteger
+from .isConstrainable import IsConstrainable
 from .isRangeable import IsRangeable
 from .isRequireable import IsRequireable
 from .isSizeable import IsSizeable
@@ -13,6 +14,7 @@ from .hasRequired import HasRequired
 
 
 __all__ = [
+	"IsConstrainable", 
 	"IsRangeable", 
 	"IsRequireable",	
 	"IsSizeable", 

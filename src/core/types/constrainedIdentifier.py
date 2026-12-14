@@ -1,7 +1,10 @@
 from .constrainedInteger import ConstrainedInteger
-from ...exceptions import ConstrainedTypeException, ExceptionMessage
+from .scaffold import IsConstrainable
 
-from ..configuration import NEW_RECORD_IDENTIFIER
+from ..exceptions import ConstrainedTypeException, ExceptionMessage
+
+from ..configuration import Configuration
+
 
 class ConstrainedIdentifier(ConstrainedInteger):
 	
@@ -10,14 +13,14 @@ class ConstrainedIdentifier(ConstrainedInteger):
 		Args:
 			id (int | None): Defines the indentifier based on the value of id. When None or -1, a new record is assumed."""
 		if id is None: 
-			id = NEW_RECORD_IDENTIFIER
-		if not isinstance(id, int) or id == 0 or id < NEW_RECORD_IDENTIFIER or isinstance(id, bool):
+			id = Configuration.NEW_RECORD_IDENTIFIER
+		if not isinstance(id, int) or id == 0 or id < Configuration.NEW_RECORD_IDENTIFIER or isinstance(id, bool):
 			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.ValueOutOfBounds)
 		ConstrainedInteger.__init__(self, id, required=True)
 	
 	@property
 	def IsNewID(self) -> bool:
-		return self.Value == NEW_RECORD_IDENTIFIER
+		return self.Value == Configuration.NEW_RECORD_IDENTIFIER
 	@IsNewID.setter
 	def IsNewID(self, value) -> None:
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)

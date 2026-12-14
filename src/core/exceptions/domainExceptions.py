@@ -56,11 +56,19 @@ class FactoryResponseException:
 class ConstrainedTypeException:
 	"""Provides a constrained structure for marrying multiple, related exceptions together."""
 	
-	class InvalidConstraintAssignment(Exception):
-		"""An attempt to assign a value to a constraint variable that does not meet the criteria."""
+	class BadAttributeTypeArgument(Exception):
+		"""An attempt to assign ."""
 		pass
 
 	class ConstraintAssignmentCannotBeNone(Exception):
+		"""An attempt to assign a value to a constraint attribute that does not meet the criteria."""
+		pass
+
+	class InvalidAttributeArgument(Exception):
+		"""Provides an exception class specifically for constrained types."""
+		pass
+	
+	class InvalidConstraintAssignment(Exception):
 		"""An attempt to assign a value to a constraint variable that does not meet the criteria."""
 		pass
 
@@ -68,20 +76,16 @@ class ConstrainedTypeException:
 		"""An attempt to assign the wrong type to a variable that does not match the allowed types."""
 		pass
 
-	class BadAttributeTypeArgument(Exception):
-		"""An attempt to assign ."""
-		pass
-
-	class InvalidAttributeArgument(Exception):
-		"""Provides an exception class specifically for constrained types."""
-		pass
-	
 	class InvalidHospitalNumberConfiguration(Exception):
 		"""Used inside the HospitalNumber class to except a None or empty value for the configuration string."""
 		pass
 	
 	class PropertyCannotBeChanged(Exception):
 		"""Provides a method fro trapping changes to immutable properties."""
+		pass
+	
+	class ImmutableValueException(Exception):
+		"""Provides an immutability exception for constrained types, as they should not be changed, only initialised."""
 		pass
 
 

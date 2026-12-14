@@ -4,17 +4,17 @@ constrainedInteger.py
 Provides a type that enforces requirable limits on the int value.
 """
 
-from .scaffold import HasRequired, IsRangeable, BaseInteger
+from .scaffold import IsConstrainable, HasRequired, IsRangeable, BaseInteger
 
 from core.exceptions import ExceptionMessage, ConstrainedTypeException
 
 
-class ConstrainedInteger(IsRangeable[int], HasRequired, BaseInteger):
+class ConstrainedInteger(IsConstrainable, IsRangeable[int], HasRequired, BaseInteger):
 	
-	def __init__(self, value:int 	 | None, 
-					   required:bool | None = None, 
-					   minimum:int 	 | None = None, 
-					   maximum:int 	 | None = None) -> None:
+	def __init__(self, value:int | str	| None, 
+					   required:bool	| None = None, 
+					   minimum:int		| None = None, 
+					   maximum:int		| None = None) -> None:
 		
 		#	Set Required...
 		HasRequired.__init__(self, required)
@@ -43,7 +43,7 @@ class ConstrainedInteger(IsRangeable[int], HasRequired, BaseInteger):
 		return self.__value
 	@Value.setter
 	def Value(self, value) -> None:
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def Minimum(self) -> int | None:
@@ -51,7 +51,7 @@ class ConstrainedInteger(IsRangeable[int], HasRequired, BaseInteger):
 		return self.__minimum
 	@Minimum.setter
 	def Minimum(self, value) -> None:
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def Maximum(self) -> int | None:
@@ -59,4 +59,4 @@ class ConstrainedInteger(IsRangeable[int], HasRequired, BaseInteger):
 		return self.__maximum
 	@Maximum.setter
 	def Maximum(self, value) -> None:
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)

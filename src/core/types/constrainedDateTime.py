@@ -6,13 +6,13 @@ Provides a type that enforces requirable, minimisable and maximisable limits on 
 
 from datetime import date, datetime, time
 
-from .scaffold import HasRequired, IsRangeable
+from .scaffold import IsConstrainable, HasRequired, IsRangeable
 
-from ...exceptions import ExceptionMessage, ConstrainedTypeException
+from ..exceptions import ExceptionMessage, ConstrainedTypeException
 from ..configuration import Configuration
 
 
-class ConstrainedDateTime(HasRequired, IsRangeable[datetime]):
+class ConstrainedDateTime(IsConstrainable, HasRequired, IsRangeable[datetime]):
 	"""Provides constrained and strongly typed coverage for datetimes."""
 	
 	def __init__(self, value:date | datetime | time | str | None, 
@@ -55,15 +55,7 @@ class ConstrainedDateTime(HasRequired, IsRangeable[datetime]):
 		return self.__value
 	@Value.setter
 	def Value(self, value) -> None:
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-	
-	@property
-	def Required(self) -> bool | None:
-		"""Returns the mandatory nature of the value child class."""
-		return self.__required
-	@Required.setter
-	def Required(self, value) -> None:
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def Minimum(self) -> datetime | None:
@@ -71,7 +63,7 @@ class ConstrainedDateTime(HasRequired, IsRangeable[datetime]):
 		return self.__minimum
 	@Minimum.setter
 	def Minimum(self, value) -> None:
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def Maximum(self) -> datetime | None:
@@ -79,7 +71,7 @@ class ConstrainedDateTime(HasRequired, IsRangeable[datetime]):
 		return self.__maximum
 	@Maximum.setter
 	def Maximum(self, value) -> None:
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	#	Internal methods...
 	

@@ -5,14 +5,16 @@ Provides a constrained implementation of a hospital number; a key component of t
 """
 
 from .constrainedString import ConstrainedString
-from .configuration.configuration import HOSPITAL_NUMBER_PATTERN, HOSPITAL_NUMBER_LENGTH, HOSPITAL_NUMBER_REGEX
-from core.exceptions import ExceptionMessage, ConstrainedTypeException
+from ..configuration.configuration import Configuration
+from ..exceptions import ExceptionMessage, ConstrainedTypeException
+
+from .scaffold import IsConstrainable
 
 
 class ConstrainedHospitalNumber(ConstrainedString):
 	"""Provides a standard hospital number format for specific data elements.
 	Notes:
-		The standard format for a Hospital number is ^[DJTUX]\d{6}$.
+		The standard format for a Hospital number is defined in the configurtation.py file.
 		In this application all HospitalNumbers default to required.
 	"""
 	
@@ -29,9 +31,9 @@ class ConstrainedHospitalNumber(ConstrainedString):
 			raise ConstrainedTypeException.InvalidAttributeArgument(ExceptionMessage.EXPECTED_STR_NONE)
 		if HOSPITAL_NUMBER_PATTERN is None:
 			raise ConstrainedTypeException.InvalidHospitalNumberConfiguration(ExceptionMessage.INVALID_CONFIGURATION)
-		if value is not None and (len(value) != HOSPITAL_NUMBER_LENGTH or not HOSPITAL_NUMBER_PATTERN.fullmatch(value)):
+		if value is not None and (len(value) != Configuration.HOSPITAL_NUMBER_LENGTH or 
+											not Configuration.HOSPITAL_NUMBER_PATTERN.fullmatch(value)):
 			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.EXPECTED_HOSPITALNUMBER)
-		
 		ConstrainedString.__init__(self, value, HOSPITAL_NUMBER_LENGTH, required)
 	
 	@property
@@ -40,4 +42,4 @@ class ConstrainedHospitalNumber(ConstrainedString):
 		return HOSPITAL_NUMBER_REGEX
 	@HospitalPattern.setter
 	def HospitalPattern(self, value) -> None:
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
