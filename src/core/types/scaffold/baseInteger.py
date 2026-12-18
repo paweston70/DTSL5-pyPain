@@ -23,4 +23,4 @@ class BaseInteger:
 			return None
 		if isinstance(_tempValue, int):
 			return _tempValue
-		raise ConstrainedTypeException.BadAttributeTypeArgument(exceptionMessage)
+		raise ConstrainedTypeException.InvalidConstraintAssignment(exceptionMessage)

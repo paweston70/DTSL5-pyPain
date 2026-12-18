@@ -1,5 +1,5 @@
-from ...types import ConstrainedInteger, ConstrainedString, ConstrainedBoolean
-from ...exceptions import ModelException, ExceptionMessage
+from core.types import ConstrainedInteger, ConstrainedString, ConstrainedBoolean
+from core.exceptions import ModelException, ExceptionMessage
 
 from .isLookupable import IsLookupable
 

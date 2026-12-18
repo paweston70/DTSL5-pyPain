@@ -60,7 +60,7 @@ class ConstrainedTypeException:
 		"""An attempt to assign ."""
 		pass
 
-	class ConstraintAssignmentCannotBeNone(Exception):
+	class ConstraintAssignmentMandatory(Exception):
 		"""An attempt to assign a value to a constraint attribute that does not meet the criteria."""
 		pass
 

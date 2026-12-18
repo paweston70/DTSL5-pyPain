@@ -1,23 +1,28 @@
+##	!IMPORTANT! Do not reorganise the order of this file.
+
+from .lookupQuestionType import QuestionType
+from .lookupScoringCategory import ScoringCategory
+from .lookupSpecialty import Specialty
+
 from .account import Account
 from .administrator import Administrator
-from .consultant import Consultant
-from .lookupQuestionType import LookupQuestionType
-from .lookupScoringCategory import LookupScoringCategory
-from .lookupSpecialty import LookupSpecialty
+from .clinician import Clinician
+
 from .patient import Patient
-from .patientPainTest import PatientPainTest
-from .patientPainTestAnswer import PatientPainTestAnswer
-from .questionAnswer import QuestionAnswer
 from .questionnaire import Questionnaire
 from .questionnaireQuestion import QuestionnaireQuestion
+from .questionAnswer import QuestionAnswer
+
+from .patientPainTest import PatientPainTest
+from .patientPainTestAnswer import PatientPainTestAnswer
 
 __all__ = [
 	"Account", 
 	"Administrator", 
-	"Consultant", 
-	"LookupQuestionType", 
-	"LookupScoringCategory", 
-	"LookupSpecialty", 
+	"Clinician", 
+	"QuestionType", 
+	"ScoringCategory", 
+	"Specialty", 
 	"Patient", 
 	"PatientPainTest", 
 	"PatientPainTestAnswer", 

@@ -1,11 +1,11 @@
 from abc import ABC, abstractmethod
 
-from ..account import Account
+from .. import Account
 
 class IsAccountable(ABC):
 	
 	@property
 	@abstractmethod
-	def UserAccount(self) -> Account:
+	def Account(self) -> Account:
 		"""Identifies the user's abstract account."""
 		pass

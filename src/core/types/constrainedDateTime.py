@@ -44,7 +44,7 @@ class ConstrainedDateTime(IsConstrainable, HasRequired, IsRangeable[datetime]):
 		if self.__maximum is not None and _tempdate is not None and _tempdate > self.__maximum:
 			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.EXCEEDED_MAXIMUM_RANGE)
 		if self.Required and _tempdate is None:
-			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
+			raise ConstrainedTypeException.ConstraintAssignmentMandatory(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
 		
 		#	Finally, set the value...
 		self.__value = _tempdate

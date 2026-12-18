@@ -1,5 +1,5 @@
-from ...types import ConstrianedBoolean, ConstrainedDateTime, ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, HospitalNumber
-from ...exceptions import ModelException, ExceptionMessage
+from core.types import ConstrainedBoolean, ConstrainedDateTime, ConstrainedIdentifier,ConstrainedString
+from core.exceptions import ModelException, ExceptionMessage
 
 from .scaffold import IsModellable, HasIdentifier
 
@@ -61,17 +61,6 @@ class Questionnaire(IsModellable, HasIdentifier):
 	
 	
 	@property
-	def QuestionnaireID(self) -> ConstrainedInteger:
-		"""Returns the ConstrainedInteger value for the QuestionnaireID property.
-		Returns:
-			Returns an ConstrainedInteger value containing the questionnaireID field value."""
-		return self.__questionnaireID
-	@QuestionnaireID.setter
-	def QuestionnaireID(self, value) -> None:
-		"""A null setter to deliberately sabotage the process of setting values."""
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-		
-	@property
 	def Title(self) -> ConstrainedString:
 		"""Returns the ConstrainedString value for the Title property.
 		Returns:
@@ -81,7 +70,7 @@ class Questionnaire(IsModellable, HasIdentifier):
 	def Title(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-		
+	
 	@property
 	def Description(self) -> ConstrainedString:
 		"""Returns the ConstrainedString value for the Description property.
@@ -92,7 +81,7 @@ class Questionnaire(IsModellable, HasIdentifier):
 	def Description(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-		
+	
 	@property
 	def Association(self) -> ConstrainedString:
 		"""Returns the ConstrainedString value for the Association property.
@@ -103,7 +92,7 @@ class Questionnaire(IsModellable, HasIdentifier):
 	def Association(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-		
+	
 	@property
 	def Attribution(self) -> ConstrainedString:
 		"""Returns the ConstrainedString value for the Attribution property.
@@ -114,7 +103,7 @@ class Questionnaire(IsModellable, HasIdentifier):
 	def Attribution(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-		
+	
 	@property
 	def Opened(self) -> ConstrainedString:
 		"""Returns the ConstrainedString value for the Opened property.
@@ -125,7 +114,7 @@ class Questionnaire(IsModellable, HasIdentifier):
 	def Opened(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-		
+	
 	@property
 	def Closed(self) -> ConstrainedString:
 		"""Returns the ConstrainedString value for the Closed property.
@@ -136,7 +125,7 @@ class Questionnaire(IsModellable, HasIdentifier):
 	def Closed(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-		
+	
 	@property
 	def IsDeleted(self) -> ConstrainedBoolean:
 		"""Returns the ConstrainedBoolean value for the IsDeleted property.

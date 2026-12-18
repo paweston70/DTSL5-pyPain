@@ -1,5 +1,5 @@
-from ...types import Constrainedentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, HospitalNumber
-from ...exceptions import ModelException, ExceptionMessage
+from core.types import ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, ConstrainedHospitalNumber
+from core.exceptions import ModelException, ExceptionMessage
 
 from .scaffold import IsModellable
 from . import PatientPainTest, QuestionAnswer

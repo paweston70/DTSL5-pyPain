@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from ...types import ConstrainedIdentifier
+from core.types import ConstrainedIdentifier
 
 class IsIdentifiable(ABC):
 	"""Defines the abstract base class for the Identifier."""

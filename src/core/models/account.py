@@ -5,8 +5,8 @@ Provides coverage for the Account model. This class will usually be linked to a 
 """
 
 
-from ...types import ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime
-from ...exceptions import ModelException, ExceptionMessage
+from core.types import ConstrainedIdentifier, ConstrainedString, ConstrainedDateTime
+from core.exceptions import ModelException, ExceptionMessage
 
 from .scaffold import IsModellable, HasIdentifier
 
@@ -16,8 +16,8 @@ class Account(IsModellable, HasIdentifier):
 	
 	#	Constructor...
 	
-	def __init__(self, *,
-				 accountID:ConstrainedInteger, 
+	def __init__(self, 
+				 accountID:ConstrainedIdentifier, 
 				 userName:ConstrainedString, 
 				 passwordHash:ConstrainedString, 
 				 opened:ConstrainedDateTime, 
@@ -27,13 +27,12 @@ class Account(IsModellable, HasIdentifier):
 			accountID (ConstrainedIdentifier): This is the primary key for the given record.
 			userName (ConstrainedString): The userName used to log in to the system.
 			passwordHash (ConstrainedString): The password hash that the user's login attempt must be tested against.
-			role (ConstrainedString): The role of the user (admin, doctor, patient).
 			opened (ConstrainedDateTime): The date and time the account was opened.
 			closed (ConstrainedDateTime): The date and time the account was closed."""
 		
 		HasIdentifier.__init__(self, id=accountID)
-		
-		#	Check all arguments to ensure type security...
+				
+		#	Validation...
 		
 		if not isinstance(userName, ConstrainedString):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
@@ -43,11 +42,8 @@ class Account(IsModellable, HasIdentifier):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if not isinstance(closed, ConstrainedDateTime):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
-		#	Make sure our closed date happens after our opened date...
-		if closed.Value is not None and closed.Value < opened.Value:
-			raise ModelException.ValueOutOfBounds(ExceptionMessage.DATETIME_OUT_OF_BOUNDS)
 		
-		#	Local assignments...
+		#	Assignment...
 		
 		self.__userName = userName
 		self.__passwordHash = passwordHash
@@ -57,18 +53,9 @@ class Account(IsModellable, HasIdentifier):
 	
 	##	Properties...
 	
-	@property
-	def AccountID(self) -> ConstrainedIdentifier:
-		"""This is the ID for the current record."""
-		return self.Identifier
-	@AccountID.setter
-	def AccountID(self, value) -> None:
-		"""A null setter to deliberately sabotage the process of setting values."""
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def UserName(self) -> ConstrainedString:
-		"""This is the username for the account. It will be used to log in to the system."""
 		return self.__userName
 	@UserName.setter
 	def UserName(self, value) -> None:
@@ -77,7 +64,6 @@ class Account(IsModellable, HasIdentifier):
 	
 	@property
 	def PasswordHash(self) -> ConstrainedString:
-		"""This is the encrypted password. Testing against this should be achieved using the password hashing routine of the login service."""
 		return self.__passwordHash
 	@PasswordHash.setter
 	def PasswordHash(self, value) -> None:
@@ -86,10 +72,6 @@ class Account(IsModellable, HasIdentifier):
 	
 	@property
 	def Opened(self) -> ConstrainedDateTime:
-		"""The date and time the current account was opened.
-		Returns:
-			Returns a date and time that the account was opened.
-		"""
 		return self.__opened
 	@Opened.setter
 	def Opened(self, value) -> None:
@@ -98,12 +80,9 @@ class Account(IsModellable, HasIdentifier):
 	
 	@property
 	def Closed(self) -> ConstrainedDateTime:
-		"""The date and time the current account was closed.
-		Returns:
-			Returns a date and time that the account was closed.
-		"""
 		return self.__closed
 	@Closed.setter
 	def Closed(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+	

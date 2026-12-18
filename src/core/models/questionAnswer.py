@@ -1,13 +1,13 @@
-from ...types import Constrainedentifier, ConstrainedInteger, ConstrainedString 
-from ...exceptions import ModelException, ExceptionMessage
+from core.types import ConstrainedBoolean, ConstrainedIdentifier, ConstrainedInteger, ConstrainedString 
+from core.exceptions import ModelException, ExceptionMessage
 
 from .scaffold import IsModellable, HasIdentifier
-from . import questionnaireQuestion
+from . import QuestionnaireQuestion
 
 
 class QuestionAnswer(IsModellable, HasIdentifier):
 	def __init__(self,
-				 answerID:Constrainedentifier,
+				 answerID:ConstrainedIdentifier,
 				 question:QuestionnaireQuestion,
 				 answerOrder:ConstrainedInteger,
 				 answerText:ConstrainedString,

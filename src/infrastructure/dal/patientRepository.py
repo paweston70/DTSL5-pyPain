@@ -1,4 +1,4 @@
-from ...types import ConstrianedBoolean, ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, ConstrainedHospitalNumber
+from ...types import ConstrainedBoolean, ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, ConstrainedHospitalNumber
 from ...exceptions import ModelException, ExceptionMessage
 from .scaffold import HasIdentifier, HasAccount
 from .account import Account

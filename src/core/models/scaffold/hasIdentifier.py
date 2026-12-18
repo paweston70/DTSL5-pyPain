@@ -1,7 +1,7 @@
 from .isIdentifiable import IsIdentifiable
 
-from ...types.constrainedIdentifier import ConstrainedIdentifier
-from ...exceptions import ModelException, ExceptionMessage
+from core.types.constrainedIdentifier import ConstrainedIdentifier
+from core.exceptions import ModelException, ExceptionMessage
 
 
 class HasIdentifier(IsIdentifiable):

@@ -28,13 +28,11 @@ class ConstrainedHospitalNumber(ConstrainedString):
 		"""
 		
 		if value is not None and not isinstance(value, str):
-			raise ConstrainedTypeException.InvalidAttributeArgument(ExceptionMessage.EXPECTED_STR_NONE)
-		if HOSPITAL_NUMBER_PATTERN is None:
-			raise ConstrainedTypeException.InvalidHospitalNumberConfiguration(ExceptionMessage.INVALID_CONFIGURATION)
+			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.EXPECTED_STR_NONE)
 		if value is not None and (len(value) != Configuration.HOSPITAL_NUMBER_LENGTH or 
 											not Configuration.HOSPITAL_NUMBER_PATTERN.fullmatch(value)):
 			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.EXPECTED_HOSPITALNUMBER)
-		ConstrainedString.__init__(self, value, HOSPITAL_NUMBER_LENGTH, required)
+		ConstrainedString.__init__(self, value, Configuration.HOSPITAL_NUMBER_LENGTH, required)
 	
 	@property
 	def HospitalPattern(self) -> str:

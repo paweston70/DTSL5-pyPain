@@ -5,9 +5,11 @@ Provides a static model for use as the Administrator model.
 """
 
 
-from ...types import ConstrainedInteger, ConstrainedString, ConstrainedIdentifier
-from ...exceptions import ModelException, ExceptionMessage
-from .scaffold import IsModellable, HasIdentifier, HasAccount
+from core.types import ConstrainedInteger, ConstrainedString, ConstrainedIdentifier
+from core.exceptions import ModelException, ExceptionMessage
+
+from . import Account
+from .scaffold import IsModellable, HasIdentifier
 
 
 class Administrator(IsModellable, HasIdentifier):

@@ -11,10 +11,10 @@ from core.exceptions import ExceptionMessage, ConstrainedTypeException
 
 class ConstrainedInteger(IsConstrainable, IsRangeable[int], HasRequired, BaseInteger):
 	
-	def __init__(self, value:int | str	| None, 
-					   required:bool	| None = None, 
-					   minimum:int		| None = None, 
-					   maximum:int		| None = None) -> None:
+	def __init__(self, value:int | str | None, 
+					   required:bool | None = False, 
+					   minimum:int | None = None, 
+					   maximum:int | None = None) -> None:
 		
 		#	Set Required...
 		HasRequired.__init__(self, required)
@@ -32,7 +32,7 @@ class ConstrainedInteger(IsConstrainable, IsRangeable[int], HasRequired, BaseInt
 			if self.__maximum is not None and value is not None and value > self.__maximum:
 				raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.EXCEEDED_MAXIMUM_RANGE)
 		if self.Required is not None and self.Required and value is None:
-			raise ConstrainedTypeException.ConstraintAssignmentCannotBeNone(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
+			raise ConstrainedTypeException.ConstraintAssignmentMandatory(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
 		
 		#	Finally, set the value...
 		self.__value = value

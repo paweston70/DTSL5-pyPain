@@ -21,7 +21,7 @@ class ConstrainedString(IsConstrainable, IsSizeable, HasRequired, BaseInteger):
 			required (bool | None): Whether the current constrained type is required or not."""
 		#	Make sure we're dealing with an str or None from the off...
 		if value is not None and not isinstance(value, str):
-			raise ConstrainedTypeException.InvalidAttributeArgument(ExceptionMessage.EXPECTED_STR_OR_NONE)
+			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.EXPECTED_STR_OR_NONE)
 		#	Set required...
 		HasRequired.__init__(self, required)
 		#	Check the length...
@@ -29,9 +29,9 @@ class ConstrainedString(IsConstrainable, IsSizeable, HasRequired, BaseInteger):
 		if self.__size is not None and self.__size < 1:
 			raise ConstrainedTypeException.InvalidAttributeArgument(ExceptionMessage.EXCEEDED_MINIMUM_RANGE)
 		if self.__size is not None and self.__size > 0 and value is not None and (len(value) > self.__size):
-			raise ConstrainedTypeException.InvalidAttributeArgument(ExceptionMessage.EXCEEDED_MAXIMUM_SIZE)
+			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.EXCEEDED_MAXIMUM_SIZE)
 		if self.Required is not None and self.Required and (value is None or len(value) == 0):
-			raise ConstrainedTypeException.ConstraintAssignmentCannotBeNone(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
+			raise ConstrainedTypeException.ConstraintAssignmentMandatory(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
 		#	Finally, set the value...
 		self.__value = value
 	

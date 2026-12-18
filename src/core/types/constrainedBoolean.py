@@ -21,7 +21,7 @@ class ConstrainedBoolean(IsConstrainable, HasRequired):
 		HasRequired.__init__(self, required)
 		#	Make sure we have a value if this is required...
 		if self.Required and value is None:
-			raise ConstrainedTypeException.InvalidAttributeArgument(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
+			raise ConstrainedTypeException.ConstraintAssignmentMandatory(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
 		
 		#	Finally, set the value...
 		self.__value:bool | None = value

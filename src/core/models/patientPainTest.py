@@ -1,8 +1,8 @@
-from ...types import ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, HospitalNumber
-from ...exceptions import ModelException, ExceptionMessage
+from core.types import ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, ConstrainedHospitalNumber
+from core.exceptions import ModelException, ExceptionMessage
 
 from .scaffold import IsModellable, HasIdentifier
-from . import Patient, Consultant, Questionnaire
+from . import Patient, Clinician, Questionnaire
 
 
 class PatientPainTest(IsModellable, HasIdentifier):
@@ -15,11 +15,11 @@ class PatientPainTest(IsModellable, HasIdentifier):
 		requestedByID (ConstrainedInteger) - Provides the ConstrainedInteger value for the RequestedByID property.
 	"""
 	def __init__(self, 
-				 painTestID:Constrainedentifier,
+				 painTestID:ConstrainedIdentifier,
 				 questionnaire:Questionnaire,
 				 patient:Patient,
 				 whenTestTaken:ConstrainedDateTime,
-				 requestedBy:Consultant):
+				 requestedBy:Clinician):
 		"""Defines the base PatientPainTest model based on the supplied values."""
 		
 		HasIdentifier.__init__(self, painTestId)
@@ -30,7 +30,7 @@ class PatientPainTest(IsModellable, HasIdentifier):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if not isinstance(whenTestTaken, ConstrainedDateTime):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
-		if not isinstance(requestedBy, Consultant):
+		if not isinstance(requestedBy, Clinician):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		
 		self.__painTestID = painTestID
@@ -48,8 +48,8 @@ class PatientPainTest(IsModellable, HasIdentifier):
 		Returns:
 			Returns an ConstrainedInteger containing the PatientID value."""
 		self.__patientID
-	@Questionnaire.setter
-	def questionnaire(self, value) -> None:
+	@Patient.setter
+	def patient(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
@@ -59,8 +59,8 @@ class PatientPainTest(IsModellable, HasIdentifier):
 		Returns:
 			Returns an ConstrainedInteger containing the PatientID value."""
 		self.__questionnaire
-	@Patient.setter
-	def patient(self, value) -> None:
+	@Questionnaire.setter
+	def questionnaire(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
@@ -76,7 +76,7 @@ class PatientPainTest(IsModellable, HasIdentifier):
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
-	def RequestedByID(self) -> Consultant:
+	def RequestedBy(self) -> Clinician:
 		"""Returns the RequestedByID value of the model.
 		Returns:
 			Returns an ConstrainedInteger containing the RequestedByID value."""

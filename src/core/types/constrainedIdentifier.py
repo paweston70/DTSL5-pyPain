@@ -12,11 +12,13 @@ class ConstrainedIdentifier(ConstrainedInteger):
 		"""Creates the given identifier, based on the underlying ConstrainedInteger class.
 		Args:
 			id (int | None): Defines the indentifier based on the value of id. When None or -1, a new record is assumed."""
+		if (not isinstance(id, int) and id is not None) or isinstance(id, bool):
+			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.CONSTRAINT_TYPE_INVALID)
+		if id is not None and id < 1:
+			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.EXCEEDED_MINIMUM_RANGE)
 		if id is None: 
 			id = Configuration.NEW_RECORD_IDENTIFIER
-		if not isinstance(id, int) or id == 0 or id < Configuration.NEW_RECORD_IDENTIFIER or isinstance(id, bool):
-			raise ConstrainedTypeException.InvalidConstraintAssignment(ExceptionMessage.ValueOutOfBounds)
-		ConstrainedInteger.__init__(self, id, required=True)
+		ConstrainedInteger.__init__(self, id)
 	
 	@property
 	def IsNewID(self) -> bool:

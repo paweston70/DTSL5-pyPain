@@ -1,7 +1,7 @@
-from ...types import ConstrianedBoolean, ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, ConstrainedHospitalNumber
-from ...exceptions import ModelException, ExceptionMessage
+from core.types import ConstrainedBoolean, ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, ConstrainedHospitalNumber
+from core.exceptions import ModelException, ExceptionMessage
 
-from .scaffold import IsModellable, HasIdentifier, HasAccount
+from .scaffold import IsModellable, HasIdentifier
 
 
 
@@ -13,7 +13,7 @@ class Patient(IsModellable, HasIdentifier):
 	
 	
 	def __init__(self, 
-				 patientID:Constrainedentifier, 
+				 patientID:ConstrainedIdentifier, 
 				 hospitalNumber:ConstrainedHospitalNumber, 
 				 forename:ConstrainedString, 
 				 surname:ConstrainedString, 
@@ -29,7 +29,6 @@ class Patient(IsModellable, HasIdentifier):
 				 email:ConstrainedString):
 		
 		HasIdentifier.__init__(self, patientID)
-		UserAccount.__init__(self, account)
 		
 		if not isinstance(hospitalNumber, ConstrainedHospitalNumber):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
@@ -77,13 +76,13 @@ class Patient(IsModellable, HasIdentifier):
 	
 	
 	@property
-	def HospitalNumber(self) -> ConstrainedHospitalNumber:
-		"""Provides the HospitalNumber for the current model.
+	def ConstrainedHospitalNumber(self) -> ConstrainedHospitalNumber:
+		"""Provides the ConstrainedHospitalNumber for the current model.
 		Returns:
 			Returns a ConstrainedString containing the value."""
 		return self.__hospitalNumber
-	@HospitalNumber.setter
-	def HospitalNumber(self, value) -> None:
+	@ConstrainedHospitalNumber.setter
+	def ConstrainedHospitalNumber(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	

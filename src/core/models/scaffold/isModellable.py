@@ -5,7 +5,7 @@ An empty class that allows a type to be picked up and passed as an ABC.
 """
 
 
-from abc import ABC
+from abc import ABC, abstractmethod
 
 
 class IsModellable(ABC):
@@ -14,4 +14,3 @@ class IsModellable(ABC):
 	@abstractmethod
 	def __init__(self):
 		pass
-	

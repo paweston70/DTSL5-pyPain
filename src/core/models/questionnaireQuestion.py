@@ -1,8 +1,8 @@
-from ...types import ConstrianedBoolean, ConstrainedDateTime, ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, HospitalNumber
-from ...exceptions import ModelException, ExceptionMessage
+from core.types import ConstrainedBoolean, ConstrainedDateTime, ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedHospitalNumber
+from core.exceptions import ModelException, ExceptionMessage
 
 from .scaffold import IsModellable, HasIdentifier
-from . import Account, LookupQuestionType, LookupScoringCategory, Questionnaire
+from . import Account, QuestionType, ScoringCategory, Questionnaire
 
 
 class QuestionnaireQuestion(IsModellable, HasIdentifier):
@@ -15,8 +15,8 @@ class QuestionnaireQuestion(IsModellable, HasIdentifier):
 				 questionnaire:Questionnaire,
 				 questionOrder:ConstrainedInteger,
 				 question:ConstrainedString,
-				 questionType:LookupQuestionType,
-				 scoringCategory:LookupScoringCategory,
+				 questionType:QuestionType,
+				 scoringCategory:ScoringCategory,
 				 randomiseAnswers:ConstrainedBoolean,
 				 isRetired:ConstrainedBoolean) -> None:
 		"""Defines a QuestionnaireQuestion object based on the supplied values.
@@ -25,7 +25,7 @@ class QuestionnaireQuestion(IsModellable, HasIdentifier):
 			questionnaireID (Questionnaire) - The questionnaire that this question belongs to.
 			questionOrder (ConstrainedInteger) - Provides the ConstrainedInteger value for the QuestionOrder property.
 			question (ConstrainedString) - Provides the ConstrainedString value for the Question property.
-			questionTypeID (LookupQuestionType) - Provides the ConstrainedInteger value for the QuestionTypeID property.
+			QuestionType (QuestionType) - Provides the ConstrainedInteger value for the QuestionType property.
 			scoringCategory (ConstrainedInteger) - Provides the ConstrainedInteger value for the ScoringCategory property.
 			randomiseAnswers (ConstrainedBoolean) - Provides the ConstrainedBoolean value for the RandomiseAnswers property.
 			isRetired (ConstrainedBoolean) - Provides the ConstrainedBoolean value for the IsRetired property.
@@ -47,10 +47,10 @@ class QuestionnaireQuestion(IsModellable, HasIdentifier):
 	
 	@property
 	def Questionnaire(self) -> Questionnaire:
-		"""Returns a ConstrainedInteger containing the questionnaireID value."""
+		"""Returns a ConstrainedInteger containing the questionnaire value."""
 		return self.__questionnaireID
-	@QuestionnaireID.setter
-	def QuestionnaireID(self, value) -> None:
+	@Questionnaire.setter
+	def Questionnaire(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
@@ -74,16 +74,16 @@ class QuestionnaireQuestion(IsModellable, HasIdentifier):
 	
 	@property	
 	def QuestionType(self) -> QuestionType:
-		"""Returns a LookupQuestionType based on the questionTypeID value."""
-		return self.__questionTypeID
-	@QuestionTypeID.setter
-	def QuestionTypeID(self, value) -> None:
+		"""Returns a LookupQuestionType based on the QuestionType value."""
+		return self.__QuestionType
+	@QuestionType.setter
+	def QuestionType(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property	
 	def ScoringCategory(self) -> ScoringCategory:
-		"""Returns a LookupScoringCategory based on the scoringCategory value."""
+		"""Returns a ScoringCategory based on the scoringCategory value."""
 		return self.__scoringCategory
 	@ScoringCategory.setter
 	def ScoringCategory(self, value) -> None:
