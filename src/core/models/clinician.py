@@ -8,21 +8,21 @@ class Clinician(IsModellable, HasIdentifier):
 	"""The clinician class provides the detail for a clinical staff member who requests patients to complete questionnaires.
 	"""
 	def __init__(self, 
-				 consultantID:ConstrainedIdentifier, 
+				 identifier:ConstrainedIdentifier,
 				 forename:ConstrainedString, 
 				 surname:ConstrainedString, 
 				 specialty:Specialty | None = None, 
 				 account:Account | None = None):
 		"""Builds the class and inserts the required values.
 		Args:
-			consultantID (ConstrainedInteger): The prime identifier for this object.
+			identifier (ConstrainedInteger): The prime identifier for this object.
 			forename (ConstrainedString): The forename of the clinician.
 			surname (ConstrainedString): The surname of the clinician.
 			specialty (LookupSpecialty | None): The specialty of the clinician.
 			account (Account | None): The account of the clinician.
 		"""
 		
-		HasIdentifier.__init__(self, consultantID)
+		HasIdentifier.__init__(self, identifier)
 		
 		#	Validate the arguments...
 		
@@ -30,14 +30,13 @@ class Clinician(IsModellable, HasIdentifier):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if surname is not None and not isinstance(surname, ConstrainedString):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
-		if specialty is not None and not isinstance(specialty, LookupSpecialty ):
+		if specialty is not None and not isinstance(specialty, Specialty ):
 			raise ModelException.ExpectedLookupType(ExceptionMessage.EXPECTED_SPECIALTY_TYPE)
 		if account is not None and not isinstance(account, Account ):
 			raise ModelException.ExpectedAccountType(ExceptionMessage.EXPECTED_ACCOUNT_TYPE)
 		
 		#	Set the fields...
 		
-		self.__consultantID = consultantID
 		self.__forename = forename
 		self.__surname = surname
 		self.__specialty = specialty

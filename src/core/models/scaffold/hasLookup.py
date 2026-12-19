@@ -1,44 +1,37 @@
-from core.types import ConstrainedInteger, ConstrainedString, ConstrainedBoolean
+from core.types import ConstrainedIdentifier, ConstrainedString, ConstrainedBoolean
 from core.exceptions import ModelException, ExceptionMessage
 
-from .isLookupable import IsLookupable
+from . import IsLookupable, HasIdentifier
 
 
-class HasLookup(IsLookupable):
+class HasLookup(IsLookupable, HasIdentifier):
+	
+	##	Constructor...
+	
 	"""This is the base lookup definition for all other lookups."""
 	def __init__(self,
-				 lookupID:ConstrainedInteger, 
+				 identifier:ConstrainedIdentifier, 
 				 lookupValue:ConstrainedString, 
 				 isDeleted:ConstrainedBoolean) -> None:
 		"""Defines the individual model settings.
 		Args:
-			lookupID (ConstrainedInteger): The primary key value for the model item.
+			lookupID (ConstrainedIdentifier): The primary key value for the model item.
 			lookupValue (ConstrainedString): The descriptive value for the model item.
 			isDeleted (ConstrainedBoolean, False): Whether the item has been soft deleted or not.
 		"""
 		
-		if lookupID is None or not isinstance(lookupID, ConstrainedInteger):
-			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
+		HasIdentifier.__init__(self, identifier)
+		
 		if lookupValue is None or not isinstance(lookupValue, ConstrainedString):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if isDeleted is None or not isinstance(isDeleted, ConstrainedBoolean ):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		
-		self.__lookupID = lookupID
 		self.__lookupValue = lookupValue
 		self.__isDeleted = isDeleted
 	
-	@property
-	def LookupID(self) -> ConstrainedInteger:
-		"""Defines the LookupID setting for the model.
-		Returns:
-			Returns an ConstrainedInteger containing the primary key value for the model item.
-		"""
-		return self.__lookupID
-	@LookupID.setter
-	def LookupID(self, value) -> None:
-		"""A null setter to deliberately sabotage the process of setting values."""
-		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+	
+	##	Properties...
 	
 	@property
 	def LookupValue(self) -> ConstrainedString:

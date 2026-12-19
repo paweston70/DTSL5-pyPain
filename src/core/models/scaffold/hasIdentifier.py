@@ -6,6 +6,7 @@ from core.exceptions import ModelException, ExceptionMessage
 
 class HasIdentifier(IsIdentifiable):
 	
+	##	Constructor...
 	
 	def __init__(self, id:ConstrainedIdentifier):
 		"""Creates the base identifier for the record with a matching new record attribute.
@@ -14,6 +15,9 @@ class HasIdentifier(IsIdentifiable):
 		if not isinstance(id, ConstrainedIdentifier):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		self.__identifier = id
+	
+	
+	##	Properties...
 	
 	@property
 	def Identifier(self) -> ConstrainedIdentifier:
@@ -28,3 +32,11 @@ class HasIdentifier(IsIdentifiable):
 	@IsNewRecord.setter
 	def IsNewRecord(self, value) -> None:
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+	
+	
+	##	Methods...
+	
+	def __eq__(self, value):
+		isMatch =  (type(value) is type(self) and
+					value.Identifier == self.Identifier)
+		return isMatch

@@ -7,12 +7,6 @@ class IsLookupable(ABC):
 	
 	@property
 	@abstractmethod
-	def LookupID(self) -> ConstrainedInteger:
-		"""Abstract property for defining a unique lookup ID."""
-		pass
-	
-	@property
-	@abstractmethod
 	def LookupValue(self) -> ConstrainedString:
 		"""Abstract property for defining a descriptive value."""
 		pass

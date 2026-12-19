@@ -17,20 +17,20 @@ class Account(IsModellable, HasIdentifier):
 	#	Constructor...
 	
 	def __init__(self, 
-				 accountID:ConstrainedIdentifier, 
+				 identifier:ConstrainedIdentifier,
 				 userName:ConstrainedString, 
 				 passwordHash:ConstrainedString, 
 				 opened:ConstrainedDateTime, 
 				 closed:ConstrainedDateTime) -> None:
 		"""Creates the account with the given properties.
 		Args:
-			accountID (ConstrainedIdentifier): This is the primary key for the given record.
+			identifier (ConstrainedIdentifier): This is the primary key for the given record.
 			userName (ConstrainedString): The userName used to log in to the system.
 			passwordHash (ConstrainedString): The password hash that the user's login attempt must be tested against.
 			opened (ConstrainedDateTime): The date and time the account was opened.
 			closed (ConstrainedDateTime): The date and time the account was closed."""
 		
-		HasIdentifier.__init__(self, id=accountID)
+		HasIdentifier.__init__(self, id=identifier)
 				
 		#	Validation...
 		

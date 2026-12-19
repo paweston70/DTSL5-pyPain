@@ -11,7 +11,7 @@ class QuestionnaireQuestion(IsModellable, HasIdentifier):
 	##	Constructors...
 	
 	def __init__(self,
-				 questionID:ConstrainedIdentifier,
+				 identifier:ConstrainedIdentifier,
 				 questionnaire:Questionnaire,
 				 questionOrder:ConstrainedInteger,
 				 question:ConstrainedString,
@@ -21,7 +21,7 @@ class QuestionnaireQuestion(IsModellable, HasIdentifier):
 				 isRetired:ConstrainedBoolean) -> None:
 		"""Defines a QuestionnaireQuestion object based on the supplied values.
 		Args:
-			questionID (ConstrainedIdentifier) - Provides the ConstrainedInteger value for the QuestionID property.
+			identifier (ConstrainedIdentifier) - Provides the ConstrainedInteger value for the identifier property.
 			questionnaireID (Questionnaire) - The questionnaire that this question belongs to.
 			questionOrder (ConstrainedInteger) - Provides the ConstrainedInteger value for the QuestionOrder property.
 			question (ConstrainedString) - Provides the ConstrainedString value for the Question property.
@@ -31,7 +31,7 @@ class QuestionnaireQuestion(IsModellable, HasIdentifier):
 			isRetired (ConstrainedBoolean) - Provides the ConstrainedBoolean value for the IsRetired property.
 		"""
 		
-		HasIdentifier.__init__(self, questionID)
+		HasIdentifier.__init__(self, identifier)
 		
 		self.__questionnaire = questionnaire
 		self.__questionOrder = questionOrder
@@ -48,7 +48,7 @@ class QuestionnaireQuestion(IsModellable, HasIdentifier):
 	@property
 	def Questionnaire(self) -> Questionnaire:
 		"""Returns a ConstrainedInteger containing the questionnaire value."""
-		return self.__questionnaireID
+		return self.__questionnaire
 	@Questionnaire.setter
 	def Questionnaire(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
@@ -72,10 +72,10 @@ class QuestionnaireQuestion(IsModellable, HasIdentifier):
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
-	@property	
+	@property
 	def QuestionType(self) -> QuestionType:
-		"""Returns a LookupQuestionType based on the QuestionType value."""
-		return self.__QuestionType
+		"""Returns a QuestionType based on the QuestionType value."""
+		return self.__questionType
 	@QuestionType.setter
 	def QuestionType(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""

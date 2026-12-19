@@ -14,7 +14,7 @@ from .scaffold import IsModellable, HasIdentifier
 
 class Administrator(IsModellable, HasIdentifier):
 	"""Defines the Administrator model for database access.
-	administratorID (ConstrainedInteger): The primary key, defined by the database or factory prior to save.
+	identifier (ConstrainedInteger): The primary key, defined by the database or factory prior to save.
 	forename (ConstrainedString): The forename of the administrator.
 	surname (ConstrainedString): The surname of the administrator.
 	account (Account): The related administrator account.
@@ -25,12 +25,12 @@ class Administrator(IsModellable, HasIdentifier):
 	
 	
 	def __init__(self, 
-				 administratorID:ConstrainedIdentifier, 
+				 identifier:ConstrainedIdentifier,
 				 forename:ConstrainedString, 
 				 surname:ConstrainedString, 
 				 account:Account | None = None):
 		
-		HasIdentifier.__init__(self, administratorID)
+		HasIdentifier.__init__(self, identifier)
 		
 		if forename is None or not isinstance(forename, ConstrainedString):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
@@ -39,7 +39,6 @@ class Administrator(IsModellable, HasIdentifier):
 		if account is not None and not isinstance(account, Account):
 			raise ModelException.ExpectedAccountType(ExceptionMessage.EXPECTED_ACCOUNT_TYPE)
 		
-		self.__administratorID = administratorID
 		self.__forename = forename
 		self.__surname = surname
 		self.__account = account
@@ -49,11 +48,11 @@ class Administrator(IsModellable, HasIdentifier):
 	
 	
 	@property
-	def AdministratorID(self) -> ConstrainedIdentifier:
-		"""Returns the ConstrainedInteger value stored in the _administratorID field."""
+	def identifier(self) -> ConstrainedIdentifier:
+		"""Returns the ConstrainedInteger value stored in the _identifier field."""
 		return self.Identifier
-	@AdministratorID.setter
-	def AdministratorID(self, value) -> None:
+	@identifier.setter
+	def identifier(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	

@@ -1,13 +1,16 @@
 from core.types import ConstrainedIdentifier, ConstrainedInteger, ConstrainedString, ConstrainedDateTime, ConstrainedHospitalNumber
 from core.exceptions import ModelException, ExceptionMessage
 
-from .scaffold import IsModellable
+from .scaffold import IsModellable, HasIdentifier
 from . import PatientPainTest, QuestionAnswer
 
 
-
-class PatientPainTestAnswer(IsModellable):
+class PatientPainTestAnswer(IsModellable, HasIdentifier):
+	
+	##	Constructor...
+	
 	def __init__(self, 
+				 identifier:ConstrainedIdentifier, 
 				 painTest:PatientPainTest,
 				 answer:QuestionAnswer,
 				 selectedValue:ConstrainedInteger,
@@ -18,6 +21,8 @@ class PatientPainTestAnswer(IsModellable):
 			answer (ConstrainedInteger) - Sets the Answer value.
 			selectedValue (ConstrainedInteger) - Sets the SelectedValue value.
 			responseText (ConstrainedString) - Sets the ResponseText value."""
+		
+		HasIdentifier.__init__(self, identifier)
 		
 		if not isinstance(painTest, PatientPainTest):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
@@ -34,6 +39,8 @@ class PatientPainTestAnswer(IsModellable):
 		self.__responseText = responseText
 	
 	
+	##	Properties...
+	
 	@property
 	def PainTest(self) -> PatientPainTest:
 		"""Returns an ConstrainedInteger containing the painTest value."""
@@ -42,7 +49,6 @@ class PatientPainTestAnswer(IsModellable):
 	def PainTest(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-	
 	
 	@property
 	def Answer(self) -> QuestionAnswer:
@@ -53,7 +59,6 @@ class PatientPainTestAnswer(IsModellable):
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
-	
 	@property
 	def SelectedValue(self) -> ConstrainedInteger:
 		"""Returns an ConstrainedInteger containing the selectedValue value."""
@@ -62,7 +67,6 @@ class PatientPainTestAnswer(IsModellable):
 	def SelectedValue(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-	
 	
 	@property
 	def ResponseText(self) -> ConstrainedString:

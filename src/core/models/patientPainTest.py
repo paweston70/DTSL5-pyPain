@@ -8,21 +8,24 @@ from . import Patient, Clinician, Questionnaire
 class PatientPainTest(IsModellable, HasIdentifier):
 	"""This model defines the structure of Patient Test elements - tests that are undertaken by a patient.
 	Args:
-		painTestID (ConstrainedInteger) - Provides the ConstrainedInteger value for the PainTestID property.
-		questionnaireID (ConstrainedInteger) - Provides the ConstrainedInteger value for the QuestionnaireID property.
+		identifier (ConstrainedInteger) - Provides the ConstrainedInteger value for the identifier property.
+		questionnaire (ConstrainedInteger) - Provides the ConstrainedInteger value for the Questionnaire property.
 		patientID (ConstrainedInteger) - Provides the ConstrainedInteger value for the PatientID property.
 		whenTestTaken (ConstrainedDateTime) - Provides the ConstrainedDateTime value for the WhenTestTaken property.
-		requestedByID (ConstrainedInteger) - Provides the ConstrainedInteger value for the RequestedByID property.
+		requestedBy (ConstrainedInteger) - Provides the ConstrainedInteger value for the RequestedBy property.
 	"""
+	
+	##	Constructor...
+	
 	def __init__(self, 
-				 painTestID:ConstrainedIdentifier,
+				 identifier:ConstrainedIdentifier,
 				 questionnaire:Questionnaire,
 				 patient:Patient,
 				 whenTestTaken:ConstrainedDateTime,
 				 requestedBy:Clinician):
 		"""Defines the base PatientPainTest model based on the supplied values."""
 		
-		HasIdentifier.__init__(self, painTestId)
+		HasIdentifier.__init__(self, identifier)
 		
 		if not isinstance(questionnaire, Questionnaire):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
@@ -33,23 +36,22 @@ class PatientPainTest(IsModellable, HasIdentifier):
 		if not isinstance(requestedBy, Clinician):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		
-		self.__painTestID = painTestID
-		self.__questionnaireID = questionnaireID
-		self.__patientID = patientID
+		self.__questionnaire = questionnaire
+		self.__patient = patient
 		self.__whenTestTaken = whenTestTaken
-		self.__requestedByID = requestedByID
-		
-		HasIdentifier.__init__(self, painTestID)
+		self.__requestedBy = requestedBy
 	
+	
+	##	Properties...
 	
 	@property
 	def Patient(self) -> Patient:
 		"""Returns the PatientID value of the model.
 		Returns:
 			Returns an ConstrainedInteger containing the PatientID value."""
-		self.__patientID
+		return self.__patient
 	@Patient.setter
-	def patient(self, value) -> None:
+	def Patient(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
@@ -58,9 +60,9 @@ class PatientPainTest(IsModellable, HasIdentifier):
 		"""Returns the PatientID value of the model.
 		Returns:
 			Returns an ConstrainedInteger containing the PatientID value."""
-		self.__questionnaire
+		return self.__questionnaire
 	@Questionnaire.setter
-	def questionnaire(self, value) -> None:
+	def Questionnaire(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
@@ -69,19 +71,19 @@ class PatientPainTest(IsModellable, HasIdentifier):
 		"""Returns the WhenTestTaken value of the model.
 		Returns:
 			Returns an dat containing the WhenTestTaken value.etime"""
-		self.__whenTestTaken
+		return self.__whenTestTaken
 	@WhenTestTaken.setter
-	def whenTestTaken(self, value) -> None:
+	def WhenTestTaken(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	
 	@property
 	def RequestedBy(self) -> Clinician:
-		"""Returns the RequestedByID value of the model.
+		"""Returns the RequestedBy value of the model.
 		Returns:
-			Returns an ConstrainedInteger containing the RequestedByID value."""
-		self.__requestedByID
+			Returns an ConstrainedInteger containing the RequestedBy value."""
+		return self.__requestedBy
 	@RequestedBy.setter
-	def requestedBy(self, value) -> None:
+	def RequestedBy(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)

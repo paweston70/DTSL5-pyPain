@@ -13,7 +13,7 @@ class Patient(IsModellable, HasIdentifier):
 	
 	
 	def __init__(self, 
-				 patientID:ConstrainedIdentifier, 
+				 identifier:ConstrainedIdentifier, 
 				 hospitalNumber:ConstrainedHospitalNumber, 
 				 forename:ConstrainedString, 
 				 surname:ConstrainedString, 
@@ -28,7 +28,7 @@ class Patient(IsModellable, HasIdentifier):
 				 phone2:ConstrainedString, 
 				 email:ConstrainedString):
 		
-		HasIdentifier.__init__(self, patientID)
+		HasIdentifier.__init__(self, identifier)
 		
 		if not isinstance(hospitalNumber, ConstrainedHospitalNumber):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
@@ -76,13 +76,13 @@ class Patient(IsModellable, HasIdentifier):
 	
 	
 	@property
-	def ConstrainedHospitalNumber(self) -> ConstrainedHospitalNumber:
+	def HospitalNumber(self) -> ConstrainedHospitalNumber:
 		"""Provides the ConstrainedHospitalNumber for the current model.
 		Returns:
 			Returns a ConstrainedString containing the value."""
 		return self.__hospitalNumber
-	@ConstrainedHospitalNumber.setter
-	def ConstrainedHospitalNumber(self, value) -> None:
+	@HospitalNumber.setter
+	def HospitalNumber(self, value) -> None:
 		"""A null setter to deliberately sabotage the process of setting values."""
 		raise ModelException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
 	

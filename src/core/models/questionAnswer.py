@@ -7,7 +7,7 @@ from . import QuestionnaireQuestion
 
 class QuestionAnswer(IsModellable, HasIdentifier):
 	def __init__(self,
-				 answerID:ConstrainedIdentifier,
+				 identifier:ConstrainedIdentifier,
 				 question:QuestionnaireQuestion,
 				 answerOrder:ConstrainedInteger,
 				 answerText:ConstrainedString,
@@ -15,14 +15,14 @@ class QuestionAnswer(IsModellable, HasIdentifier):
 				 isRetired:ConstrainedBoolean) -> None:
 		"""Defines the model for the QuestionAnswer class.
 		Args:
-			answerID (ConstrainedInteger) - Sets the value of the AnswerID property field.
+			identifier (ConstrainedInteger) - Sets the value of the identifier property field.
 			question (ConstrainedInteger) - Sets the value of the Question property field.
 			answerOrder (ConstrainedInteger) - Sets the value of the AnswerOrder property field.
 			answerText (ConstrainedString) - Sets the value of the AnswerText property field.
 			answerScore (ConstrainedInteger) - Sets the value of the AnswerScore property field.
 			isRetired (ConstrainedBoolean) - Sets the value of the IsRetired property field."""
 		
-		HasIdentifier.__init__(self, answerID)
+		HasIdentifier.__init__(self, identifier)
 		
 		self.__question = question
 		self.__answerOrder = answerOrder

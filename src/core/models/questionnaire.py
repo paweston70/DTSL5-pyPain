@@ -11,7 +11,7 @@ class Questionnaire(IsModellable, HasIdentifier):
 	##	Constructors...
 	
 	def __init__(self,
-				 questionnaireID:ConstrainedIdentifier,
+				 identifier:ConstrainedIdentifier,
 				 title:ConstrainedString,
 				 description:ConstrainedString,
 				 association:ConstrainedString,
@@ -21,7 +21,7 @@ class Questionnaire(IsModellable, HasIdentifier):
 				 isDeleted:ConstrainedBoolean):
 		"""Defines the Questionnaire object based on the supplied values.
 		Args:
-			questionnaireID (ConstrainedInteger): Provides the ConstrainedInteger value for the QuestionnaireID property.
+			identifier (ConstrainedInteger): Provides the ConstrainedInteger value for the identifier property.
 			title (ConstrainedString): Provides the ConstrainedString value for the Title property.
 			description (ConstrainedString): Provides the ConstrainedString value for the Description property.
 			association (ConstrainedString): Provides the ConstrainedString value for the Association property.
@@ -31,7 +31,7 @@ class Questionnaire(IsModellable, HasIdentifier):
 			isDeleted (ConstrainedBoolean): Provides the ConstrainedBoolean value for the IsDeleted property.
 		"""
 		
-		HasIdentifier.__init__(self, questionnaireID)
+		HasIdentifier.__init__(self, identifier)
 		
 		if not isinstance(title, ConstrainedString):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
@@ -41,9 +41,9 @@ class Questionnaire(IsModellable, HasIdentifier):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if not isinstance(attribution, ConstrainedString):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
-		if not isinstance(opened, ConstrainedString):
+		if not isinstance(opened, ConstrainedDateTime):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
-		if not isinstance(closed, ConstrainedString):
+		if not isinstance(closed, ConstrainedDateTime):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
 		if not isinstance(isDeleted, ConstrainedBoolean):
 			raise ModelException.ExpectedConstrainedType(ExceptionMessage.EXPECTED_CONSTRAINED_TYPE)
