@@ -6,9 +6,9 @@ Provides a type that enforces requirable limits on the Boolean value.
 
 from core.exceptions import ExceptionMessage, ConstrainedTypeException
 
-from .scaffold import IsConstrainable, HasRequired
+from .scaffold import HasConstraints, HasRequired
 
-class ConstrainedBoolean(IsConstrainable, HasRequired):
+class ConstrainedBoolean(HasConstraints[bool | None], HasRequired):
 	"""Provides constrained and strongly typed coverage for Boolean values."""
 	
 	def __init__(self, value:bool | None, 
@@ -24,12 +24,4 @@ class ConstrainedBoolean(IsConstrainable, HasRequired):
 			raise ConstrainedTypeException.ConstraintAssignmentMandatory(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
 		
 		#	Finally, set the value...
-		self.__value:bool | None = value
-	
-	@property
-	def Value(self) -> bool | None:
-		"""Returns the stored value for the constrained type."""
-		return self.__value
-	@Value.setter
-	def Value(self, value) -> None:
-		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+		HasConstraints.__init__(self, value)

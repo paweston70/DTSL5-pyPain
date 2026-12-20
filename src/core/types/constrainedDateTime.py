@@ -6,13 +6,13 @@ Provides a type that enforces requirable, minimisable and maximisable limits on 
 
 from datetime import date, datetime, time
 
-from .scaffold import IsConstrainable, HasRequired, IsRangeable
+from .scaffold import HasConstraints, HasRequired, IsRangeable
 
 from ..exceptions import ExceptionMessage, ConstrainedTypeException
 from ..configuration import Configuration
 
 
-class ConstrainedDateTime(IsConstrainable, HasRequired, IsRangeable[datetime]):
+class ConstrainedDateTime(HasConstraints[datetime | None], HasRequired, IsRangeable[datetime]):
 	"""Provides constrained and strongly typed coverage for datetimes."""
 	
 	def __init__(self, value:date | datetime | time | str | None, 
@@ -47,15 +47,7 @@ class ConstrainedDateTime(IsConstrainable, HasRequired, IsRangeable[datetime]):
 			raise ConstrainedTypeException.ConstraintAssignmentMandatory(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
 		
 		#	Finally, set the value...
-		self.__value = _tempdate
-	
-	@property
-	def Value(self) -> datetime | None:
-		"""Returns the stored value for the constrained type."""
-		return self.__value
-	@Value.setter
-	def Value(self, value) -> None:
-		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
+		HasConstraints.__init__(self, _tempdate)
 	
 	@property
 	def Minimum(self) -> datetime | None:

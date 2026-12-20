@@ -11,6 +11,7 @@ from .isRequireable import IsRequireable
 from .isSizeable import IsSizeable
 
 from .hasRequired import HasRequired
+from .hasConstraints import HasConstraints
 
 
 __all__ = [
@@ -20,6 +21,7 @@ __all__ = [
 	"IsSizeable", 
 	
 	"HasRequired",
+	"HasConstraints", 
 	
 	"BaseInteger",
 ]

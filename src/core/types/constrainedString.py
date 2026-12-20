@@ -4,12 +4,12 @@ src/core/types/constrainedString.py
 Provides a type that allows enforceable limits on the form of the string.
 """
 
-from .scaffold import IsConstrainable, IsSizeable, HasRequired, BaseInteger
+from .scaffold import HasConstraints, IsSizeable, HasRequired, BaseInteger
 
 from core.exceptions import ExceptionMessage, ConstrainedTypeException
 
 
-class ConstrainedString(IsConstrainable, IsSizeable, HasRequired, BaseInteger):
+class ConstrainedString(HasConstraints[str | None], IsSizeable, HasRequired, BaseInteger):
 	
 	##	Constructor...
 	
@@ -33,7 +33,7 @@ class ConstrainedString(IsConstrainable, IsSizeable, HasRequired, BaseInteger):
 		if self.Required is not None and self.Required and (value is None or len(value) == 0):
 			raise ConstrainedTypeException.ConstraintAssignmentMandatory(ExceptionMessage.REQUIRED_CONSTRAINT_FAILED)
 		#	Finally, set the value...
-		self.__value = value
+		HasConstraints.__init__(self, value)
 	
 	
 	##	Properties...
@@ -44,12 +44,4 @@ class ConstrainedString(IsConstrainable, IsSizeable, HasRequired, BaseInteger):
 		return self.__size
 	@Size.setter
 	def Size(self, value) -> None:
-		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
-	
-	@property
-	def Value(self) -> str | None:
-		"""Returns the stored value for the constrained type."""
-		return self.__value
-	@Value.setter
-	def Value(self, value) -> None:
 		raise ConstrainedTypeException.ImmutableValueException(ExceptionMessage.VALUE_IS_IMMUTABLE)
